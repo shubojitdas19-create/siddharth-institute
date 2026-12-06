@@ -284,7 +284,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
               <div
                 role="tablist"
                 aria-label="Academic wings"
-                className="grid grid-cols-3 sm:flex sm:items-center gap-1.5 sm:gap-2"
+                className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2"
               >
                 {(
                   ["primary", "secondary", "higher-secondary"] as AcademicWingId[]
@@ -299,7 +299,8 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                       aria-selected={isActive}
                       onClick={() => setActiveWing(wingId)}
                       className={cn(
-                        "inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 rounded-lg border px-2 sm:px-4 py-2.5 text-[11.5px] sm:text-[13.5px] font-semibold transition-all whitespace-nowrap cursor-pointer min-w-0",
+                        "inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2.5 text-xs font-semibold transition-all sm:min-h-0 sm:justify-start sm:gap-2 sm:px-4 sm:text-[13.5px]",
+                        wingId === "higher-secondary" && "col-span-2 sm:col-span-1",
                         isActive
                           ? "border-primary bg-primary text-white shadow-[0_6px_16px_-6px_rgba(15,43,91,0.45)]"
                           : "border-slate-200 bg-white text-slate-700 hover:border-primary/40 hover:text-primary",
@@ -314,7 +315,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                         0{idx + 1}
                       </span>
                       <span className="hidden sm:inline">{meta.label}</span>
-                      <span className="sm:hidden truncate">{meta.mobileLabel}</span>
+                      <span className="sm:hidden">{meta.mobileLabel}</span>
                       <span
                         className={cn(
                           "hidden md:inline rounded px-1.5 py-0.5 text-[10.5px] font-semibold",
@@ -344,16 +345,10 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
 
             {/* MOBILE-ONLY ZERO-CLIP GRID SELECTOR (No horizontal scroll slicing!) */}
             <div className="lg:hidden flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-xs">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 px-0.5">
-                <span>
-                  {activeWing === "primary"
-                    ? "Select Class (Class 5 EN & BN Separate)"
-                    : activeWing === "secondary"
-                    ? "Select Class (Classes 6 – 10 Board)"
-                    : "Class 11 Semesters (1–4) & Class 12"}
-                </span>
-                <span className="font-mono text-primary tabular-nums">
-                  {currentAcademicIndex + 1}/{currentWingItems.length}
+              <div className="flex items-center justify-between gap-3 px-0.5">
+                <span className="text-xs font-semibold text-slate-700">Choose a batch</span>
+                <span className="rounded-md bg-surface-subtle px-2 py-1 font-mono text-[10px] font-semibold text-primary tabular-nums">
+                  {String(currentAcademicIndex + 1).padStart(2, "0")} / {String(currentWingItems.length).padStart(2, "0")}
                 </span>
               </div>
 
@@ -390,7 +385,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                           type="button"
                           onClick={() => selectAcademicItem(item.id)}
                           className={cn(
-                            "flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2.5 text-xs font-bold transition-all cursor-pointer",
+                            "flex min-h-12 items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-center text-[11px] font-bold leading-tight transition-all cursor-pointer",
                             isSelected
                               ? isBengali
                                 ? "border-burgundy bg-burgundy text-white shadow-xs"
@@ -408,8 +403,11 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                                 : "bg-primary",
                             )}
                           />
-                          <span className="truncate">
-                            {isBengali ? "Class 5 · Bengali" : "Class 5 · English"}
+                          <span className="leading-tight">
+                            <span className="block">Class 5</span>
+                            <span className={cn("block text-[10px]", isSelected ? "text-white/75" : "text-slate-500")}>
+                              {isBengali ? "Bengali medium" : "English medium"}
+                            </span>
                           </span>
                         </button>
                       );
@@ -875,12 +873,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                   className="lg:col-span-7 min-w-0 flex flex-col justify-between animate-panel-enter"
                 >
                   <div>
-                    <div className="relative flex min-h-36 flex-col justify-between overflow-hidden bg-primary p-4 text-white sm:min-h-40 sm:p-6">
-                      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 flex items-center gap-2 pr-5 opacity-20 sm:pr-8">
-                        {[0, 1, 2, 3, 4].map((step) => (
-                          <span key={step} className={cn("w-2 rounded-full bg-gold animate-eq", step === 2 && "[animation-delay:180ms]")} style={{ height: `${24 + step * 9}px` }} />
-                        ))}
-                      </div>
+                    <div className="flex min-h-32 flex-col justify-between gap-4 bg-primary p-4 text-white sm:min-h-40 sm:p-6">
                       <div className="relative flex flex-wrap items-center gap-2">
                         <span className="rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white">
                           {selectedAcademic.mediumTag}
@@ -1007,9 +1000,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                       }
                       className="sm:order-2 inline-flex h-11 sm:h-12 w-full sm:w-auto min-w-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 sm:px-6 text-[13px] sm:text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(15,43,91,0.55)] hover:bg-navy-deep transition-all cursor-pointer"
                     >
-                      <span className="truncate">
-                        Enquire for {selectedAcademic.title}
-                      </span>
+                      <span>Enquire about this batch</span>
                       <ArrowRight className="h-4 w-4 shrink-0" />
                     </button>
 
@@ -1022,7 +1013,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                         className="inline-flex h-9 sm:h-10 sm:w-10 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 sm:px-0 text-xs font-semibold text-slate-700 hover:border-primary hover:text-primary transition-colors cursor-pointer"
                       >
                         <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                        <span className="sm:hidden">Prev Batch</span>
+                        <span className="sm:hidden">Previous</span>
                       </button>
                       <button
                         type="button"
@@ -1030,7 +1021,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                         aria-label="Next batch"
                         className="inline-flex h-9 sm:h-10 sm:w-10 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 sm:px-0 text-xs font-semibold text-slate-700 hover:border-primary hover:text-primary transition-colors cursor-pointer"
                       >
-                        <span className="sm:hidden">Next Batch</span>
+                        <span className="sm:hidden">Next</span>
                         <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                       </button>
                     </div>
