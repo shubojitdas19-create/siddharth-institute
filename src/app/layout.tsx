@@ -1,0 +1,85 @@
+import type { Metadata, Viewport } from "next";
+import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+import { cn } from "@/lib/utils";
+import { INSTITUTE } from "@/data/institute";
+import { SiteShell } from "@/components/institute/SiteShell";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: `${INSTITUTE.brandTitle} (${INSTITUTE.brandSubtitle}) | Falakata, Alipurduar`,
+    template: `%s | ${INSTITUTE.brandTitle}`,
+  },
+  description:
+    "Premier offline English coaching institute in Subhash Pally, Falakata, Alipurduar led by Siddhartha Bhuimali. Structured Academic Batches (Classes 1–12 including Class 11 Semester 1–4), 5-Level Spoken English Ladder, and Special Mathematics & Science batches. Govt. MSME / Udyam Registered.",
+  keywords: [
+    "Siddhartha Institute for English",
+    "Advance English Falakata",
+    "English Coaching Falakata",
+    "Spoken English Falakata Alipurduar",
+    "Siddhartha Bhuimali English Teacher",
+    "Class 11 Semester Wise English Coaching",
+    "Offline English Tuition Subhash Pally Falakata",
+  ],
+  authors: [{ name: "Siddhartha Bhuimali" }],
+  openGraph: {
+    title: `${INSTITUTE.fullName} — Premier Offline English Coaching in Falakata`,
+    description:
+      "Your Total English Solution in Falakata, Alipurduar. Classes 1–12 Academic English, 5-Level Spoken English Fluency Ladder, and Special Math & Science Batches. Udyam Registered.",
+    type: "website",
+    locale: "en_IN",
+    siteName: INSTITUTE.fullName,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${INSTITUTE.brandTitle} (${INSTITUTE.brandSubtitle})`,
+    description:
+      "Premier offline English coaching institute in Subhash Pally, Falakata, Alipurduar led by Siddhartha Bhuimali.",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#FFFFFF",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={cn(
+        "h-full scroll-smooth antialiased",
+        fraunces.variable,
+        plusJakartaSans.variable,
+        jetbrainsMono.variable,
+      )}
+    >
+      <body className="min-h-full flex flex-col overflow-x-clip bg-background text-foreground font-sans selection:bg-primary/15 selection:text-primary">
+        <SiteShell>{children}</SiteShell>
+      </body>
+    </html>
+  );
+}
