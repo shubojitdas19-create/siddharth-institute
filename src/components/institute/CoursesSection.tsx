@@ -194,7 +194,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
   return (
     <section
       id="courses"
-      className="relative bg-surface-subtle py-5 sm:py-6 lg:py-7 border-b border-slate-200 overflow-x-clip"
+      className="relative bg-surface-subtle py-4 sm:py-5 lg:py-6 border-b border-slate-200 overflow-x-clip"
     >
       {/* Subtle Top Luminous Wash */}
       <div
@@ -1038,134 +1038,93 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
         {activeTrack === "spoken" && (
           <div
             key="track-spoken"
-            className="mt-4 flex flex-col gap-3 animate-panel-enter sm:mt-5 sm:gap-4"
+            className="mt-3 flex flex-col gap-3 animate-panel-enter sm:mt-4"
           >
-            {/* Interactive 5-Step Animated Progress Ladder */}
-            <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-xs">
-              <div className="relative">
-                {/* Animated Connecting Track Line */}
-                <div
-                  aria-hidden="true"
-                  className="absolute left-6 right-6 sm:left-12 sm:right-12 top-4 sm:top-5 h-[3px] rounded-full bg-slate-200"
-                >
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-primary via-cobalt to-gold transition-all duration-500 ease-out"
-                    style={{
-                      width: `${(activeSpokenIndex / (SPOKEN_LEVELS.length - 1)) * 100}%`,
-                    }}
-                  />
+            <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs sm:rounded-2xl sm:p-4">
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-sm font-semibold text-slate-900 sm:text-base">Choose your speaking level</h3>
+                  <p className="mt-0.5 text-xs text-slate-500">A clear path from first words to advanced fluency</p>
                 </div>
+                <span className="shrink-0 rounded-full bg-surface-subtle px-2.5 py-1 text-[11px] font-semibold text-primary">
+                  {String(activeSpoken.levelNumber).padStart(2, "0")} / 05
+                </span>
+              </div>
 
-                {/* 5 Interactive Level Steps */}
-                <div
-                  role="tablist"
-                  aria-label="Spoken English 5 levels"
-                  className="grid grid-cols-5 gap-1 sm:gap-3 relative z-10"
-                >
-                  {SPOKEN_LEVELS.map((lvl, idx) => {
-                    const isActive = idx === activeSpokenIndex;
-                    const isCompleted = idx < activeSpokenIndex;
-                    return (
-                      <button
-                        key={lvl.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => setActiveSpokenIndex(idx)}
-                        className="group flex flex-col items-center text-center cursor-pointer focus-visible:outline-none min-w-0"
-                      >
-                        <span
-                          className={cn(
-                            "flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg font-mono text-xs sm:text-sm font-bold tabular-nums transition-all duration-300 border",
-                            isActive
-                              ? "bg-primary text-gold border-primary scale-105 shadow-[0_8px_18px_-6px_rgba(15,43,91,0.55)]"
-                              : isCompleted
-                              ? "bg-surface-mist text-primary border-primary/30"
-                              : "bg-white text-slate-500 border-slate-200 group-hover:border-primary/40 group-hover:text-primary",
-                          )}
-                        >
-                          0{lvl.levelNumber}
-                        </span>
-                        <span
-                          className={cn(
-                            "mt-1.5 text-[10px] sm:text-xs font-semibold leading-tight transition-colors truncate max-w-full",
-                            isActive
-                              ? "text-primary"
-                              : "text-slate-500 group-hover:text-slate-900",
-                          )}
-                        >
-                          <span className="hidden sm:inline">
-                            {lvl.levelNumber === 1
-                              ? "Phonic Fun"
-                              : lvl.levelNumber === 2
-                              ? "Basic"
-                              : lvl.levelNumber === 3
-                              ? "Intermediate"
-                              : lvl.levelNumber === 4
-                              ? "Upper-Int."
-                              : "Advanced"}
-                          </span>
-                          <span className="sm:hidden">
-                            {lvl.levelNumber === 1
-                              ? "Phonics"
-                              : lvl.levelNumber === 2
-                              ? "Basic"
-                              : lvl.levelNumber === 3
-                              ? "Interm."
-                              : lvl.levelNumber === 4
-                              ? "Upper"
-                              : "Adv."}
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+              <div
+                role="tablist"
+                aria-label="Spoken English levels"
+                className="grid grid-cols-2 gap-2 sm:grid-cols-5"
+              >
+                {SPOKEN_LEVELS.map((level, index) => {
+                  const isActive = index === activeSpokenIndex;
+                  return (
+                    <button
+                      key={level.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveSpokenIndex(index)}
+                      className={cn(
+                        "flex min-h-12 min-w-0 items-center gap-2 rounded-lg border px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:min-h-14 sm:flex-col sm:items-start sm:justify-center sm:gap-1 sm:px-3",
+                        isActive
+                          ? "border-primary/30 bg-surface-mist/70 text-primary"
+                          : "border-slate-200 bg-white text-slate-700 hover:border-primary/25 hover:bg-surface-subtle",
+                      )}
+                    >
+                      <span className={cn(
+                        "flex size-7 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold tabular-nums",
+                        isActive ? "bg-white text-primary" : "bg-surface-subtle text-slate-500",
+                      )}>
+                        0{level.levelNumber}
+                      </span>
+                      <span className="min-w-0 text-xs font-semibold leading-tight sm:text-[13px]">
+                        {level.levelNumber === 1
+                          ? "Phonics"
+                          : level.levelNumber === 2
+                          ? "Basic"
+                          : level.levelNumber === 3
+                          ? "Intermediate"
+                          : level.levelNumber === 4
+                          ? "Upper-Intermediate"
+                          : "Advanced"}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {/* Live Animated Spoken Level Stage Card */}
             <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 bg-white shadow-editorial">
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                {/* Left Visual Stage */}
-                <div className="lg:col-span-5 relative overflow-hidden bg-primary min-h-[180px] sm:min-h-[240px]">
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary via-primary to-cobalt/80" />
+                <div className="flex flex-col justify-center gap-5 border-b border-slate-200 bg-surface-subtle p-4 sm:p-5 lg:col-span-5 lg:gap-6 lg:border-b-0 lg:border-r">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-full border border-primary/10 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-primary">
+                      LEVEL 0{activeSpoken.levelNumber} / 05
+                    </span>
+                    <span className="text-xs font-medium text-slate-500">Spoken English</span>
+                  </div>
 
-                  <div className="absolute inset-0 p-4 sm:p-6 flex flex-col justify-between">
-                    <div className="flex items-center justify-between">
-                      <span className="rounded-md bg-primary/95 backdrop-blur-md px-2.5 py-1 font-mono text-[11px] sm:text-xs font-semibold text-gold border border-white/15">
-                        LEVEL 0{activeSpoken.levelNumber} / 05
-                      </span>
-
-                      {/* Animated 5-Bar Fluency Meter */}
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-gold-deep">
+                      {activeSpoken.subtitle}
+                    </p>
+                    <h3 className="mt-1 font-heading text-xl font-semibold leading-tight text-slate-950 sm:text-2xl">
+                      {activeSpoken.title}
+                    </h3>
+                    <div
+                      className="mt-3 h-1.5 overflow-hidden rounded-full bg-white"
+                      role="progressbar"
+                      aria-label="Spoken English level progress"
+                      aria-valuemin={1}
+                      aria-valuemax={SPOKEN_LEVELS.length}
+                      aria-valuenow={activeSpoken.levelNumber}
+                    >
                       <div
-                        className="flex items-end gap-1 h-5"
-                        aria-label={`Fluency level ${activeSpoken.levelNumber} of 5`}
-                      >
-                        {[1, 2, 3, 4, 5].map((bar) => (
-                          <span
-                            key={bar}
-                            style={{ height: `${bar * 20}%` }}
-                            className={cn(
-                              "w-1.5 rounded-full transition-all duration-300",
-                              bar <= activeSpoken.levelNumber
-                                ? "bg-gold"
-                                : "bg-white/25",
-                            )}
-                          />
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <p className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-gold">
-                        {activeSpoken.levelNumber >= 4
-                          ? "Stage Poise & Public Articulation"
-                          : "Interactive Offline Speaking Drills"}
-                      </p>
-                      <p className="mt-1 font-heading text-base sm:text-xl font-semibold text-white leading-snug">
-                        Role-Play · Story Telling · Speech Delivery · Word Building
-                      </p>
+                        className="h-full rounded-full bg-gold transition-all duration-300"
+                        style={{ width: `${(activeSpoken.levelNumber / SPOKEN_LEVELS.length) * 100}%` }}
+                      />
                     </div>
                   </div>
                 </div>
@@ -1173,53 +1132,69 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                 {/* Right Animated Level Details */}
                 <div
                   key={activeSpoken.id}
-                  className="lg:col-span-7 min-w-0 p-4 sm:p-7 flex flex-col justify-between gap-5 animate-panel-enter"
+                  className="flex min-w-0 flex-col gap-4 p-4 animate-panel-enter lg:col-span-7 sm:p-5"
                 >
-                  <div className="space-y-3.5 sm:space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-1.5">
-                      <span className="text-xs font-semibold text-gold-deep">
-                        Ideal For: {activeSpoken.idealFor}
-                      </span>
-                      <span className="text-xs font-medium text-slate-400">
-                        {activeSpoken.subtitle}
-                      </span>
+                  <div className="space-y-4">
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Ideal for</p>
+                      <p className="mt-1 text-sm font-medium leading-relaxed text-slate-800">{activeSpoken.idealFor}</p>
                     </div>
 
-                    <h3 className="font-heading text-xl sm:text-3xl font-semibold text-slate-950">
-                      Level {activeSpoken.levelNumber}: {activeSpoken.title}
-                    </h3>
-
-                    <p className="text-[13.5px] sm:text-[15px] leading-relaxed text-slate-600">
+                    <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
                       {activeSpoken.focus}
                     </p>
 
-                    {/* Staggered Core Activities */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                      {activeSpoken.activities.map((activity, idx) => (
-                        <div
-                          key={activity}
-                          style={{ animationDelay: `${idx * 60}ms` }}
-                          className="animate-chip-in flex items-center gap-2 rounded-lg border border-slate-200/85 bg-surface-subtle px-3 py-2.5"
-                        >
-                          <Sparkles className="h-3.5 w-3.5 text-gold-deep shrink-0" />
-                          <span className="text-xs font-semibold text-slate-800">
-                            {activity}
-                          </span>
-                        </div>
-                      ))}
+                    <div>
+                      <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">What you&apos;ll practise</h4>
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                        {activeSpoken.activities.map((activity) => (
+                          <div
+                            key={activity}
+                            className="flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-surface-subtle px-3 py-2"
+                          >
+                            <Sparkles aria-hidden="true" className="size-3.5 shrink-0 text-gold-deep" />
+                            <span className="text-xs font-semibold leading-snug text-slate-800">{activity}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
-                    {/* Clear Outcome Strip */}
-                    <div className="rounded-lg border border-primary/15 bg-surface-mist/55 px-3.5 py-3 text-xs sm:text-sm text-slate-700">
-                      <span className="font-semibold text-primary">
-                        Student Outcome:{" "}
-                      </span>
-                      {activeSpoken.outcome}
+                    <div className="rounded-lg border border-gold/30 bg-gold-soft/50 px-3.5 py-3">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-gold-deep">Learning outcome</p>
+                      <p className="mt-1 text-sm leading-relaxed text-slate-700">{activeSpoken.outcome}</p>
                     </div>
                   </div>
 
-                  {/* Zero-Overflow Footer */}
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-t border-slate-100 pt-4">
+                  <div className="flex flex-col gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="order-1 grid grid-cols-2 gap-2 sm:flex sm:items-center">
+                      <button
+                        type="button"
+                        aria-label="Previous spoken English level"
+                        onClick={() =>
+                          setActiveSpokenIndex((prev) =>
+                            prev === 0 ? SPOKEN_LEVELS.length - 1 : prev - 1,
+                          )
+                        }
+                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-primary/40 hover:text-primary"
+                      >
+                        <ArrowLeft className="size-3.5" />
+                        <span>Previous</span>
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next spoken English level"
+                        onClick={() =>
+                          setActiveSpokenIndex((prev) =>
+                            prev === SPOKEN_LEVELS.length - 1 ? 0 : prev + 1,
+                          )
+                        }
+                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-primary/40 hover:text-primary"
+                      >
+                        <span>Next</span>
+                        <ArrowRight className="size-3.5" />
+                      </button>
+                    </div>
+
                     <button
                       type="button"
                       onClick={() =>
@@ -1229,38 +1204,11 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                           batchLabel: `Level ${activeSpoken.levelNumber}: ${activeSpoken.title}`,
                         })
                       }
-                      className="sm:order-2 inline-flex h-11 sm:h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-5 sm:px-6 text-[13px] sm:text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(15,43,91,0.55)] hover:bg-navy-deep transition-all cursor-pointer"
+                      className="order-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-[13px] font-semibold text-white transition-colors hover:bg-navy-deep sm:w-auto"
                     >
-                      <span>Enquire for Level {activeSpoken.levelNumber}</span>
-                      <ArrowRight className="h-4 w-4 shrink-0" />
+                      <span>Enquire about this level</span>
+                      <ArrowRight className="size-4 shrink-0" />
                     </button>
-
-                    <div className="sm:order-1 grid grid-cols-2 sm:flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveSpokenIndex((prev) =>
-                            prev === 0 ? SPOKEN_LEVELS.length - 1 : prev - 1,
-                          )
-                        }
-                        className="inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-primary hover:text-primary transition-colors cursor-pointer"
-                      >
-                        <ArrowLeft className="h-3.5 w-3.5" />
-                        <span>Prev Level</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveSpokenIndex((prev) =>
-                            prev === SPOKEN_LEVELS.length - 1 ? 0 : prev + 1,
-                          )
-                        }
-                        className="inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-primary hover:text-primary transition-colors cursor-pointer"
-                      >
-                        <span>Next Level</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
                   </div>
                 </div>
               </div>
