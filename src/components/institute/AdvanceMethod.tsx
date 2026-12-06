@@ -112,24 +112,29 @@ function PillarDetail({
 }) {
   if (type === "lsrw") {
     return (
-      <ul className="grid grid-cols-2 gap-x-5 gap-y-4">
+      <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {LSRW_NODES.map((node) => {
           const Icon = node.icon;
           return (
-            <li key={node.label}>
+            <li
+              key={node.label}
+              className="flex flex-col rounded-xl bg-surface-subtle p-3"
+            >
               <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
-                  <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                  {node.label}
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-primary shadow-sm">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="font-mono text-xs font-bold tabular-nums text-primary">
                   {node.pct}%
                 </span>
               </div>
+              <p className="mt-2.5 text-sm font-semibold leading-tight text-slate-900">
+                {node.label}
+              </p>
               <p className="mt-0.5 text-xs leading-snug text-slate-500">
                 {node.sub}
               </p>
-              <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-200">
+              <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-slate-200">
                 <div
                   className="h-full rounded-full bg-primary"
                   style={{ width: `${node.pct}%` }}
@@ -184,14 +189,14 @@ function PillarDetail({
   if (type === "stage") {
     return (
       <div className="space-y-3">
-        <div className="flex items-center gap-3">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-soft text-primary">
+        <div className="flex items-center gap-3 rounded-xl bg-surface-subtle p-3">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-primary shadow-sm">
             <Mic className="h-4 w-4" aria-hidden="true" />
           </span>
-          <span className="text-sm font-semibold text-slate-900">
+          <span className="min-w-0 flex-1 text-sm font-semibold leading-tight text-slate-900">
             Live speaking practice
           </span>
-          <div className="flex h-5 items-end gap-1" aria-hidden="true">
+          <div className="flex h-5 shrink-0 items-end gap-1" aria-hidden="true">
             {[0, 140, 280, 90, 220, 340, 180].map((delay, i) => (
               <span
                 key={i}
@@ -201,11 +206,11 @@ function PillarDetail({
             ))}
           </div>
         </div>
-        <ul className="flex flex-wrap gap-2">
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {STAGE_LABS.map((lab) => (
             <li
               key={lab}
-              className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-slate-800"
+              className="rounded-lg border border-slate-200 px-2 py-2 text-center text-xs font-semibold text-slate-800"
             >
               {lab}
             </li>
@@ -216,29 +221,28 @@ function PillarDetail({
   }
 
   return (
-    <ol className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4">
+    <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
       {GROWTH_STAGES.map((stage, idx) => {
         const Icon = stage.icon;
         const isFinal = idx === GROWTH_STAGES.length - 1;
         return (
-          <li key={stage.title} className="flex items-start gap-2.5">
+          <li
+            key={stage.title}
+            className="flex flex-col rounded-xl bg-surface-subtle p-3"
+          >
             <span
               className={cn(
-                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
-                isFinal
-                  ? "bg-gold-soft text-gold-deep"
-                  : "bg-surface-subtle text-primary",
+                "flex h-8 w-8 items-center justify-center rounded-full shadow-sm",
+                isFinal ? "bg-gold-soft text-gold-deep" : "bg-white text-primary",
               )}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
             </span>
-            <span className="min-w-0">
-              <span className="block text-sm font-semibold leading-tight text-slate-900">
-                {stage.title}
-              </span>
-              <span className="mt-0.5 block text-xs leading-snug text-slate-500">
-                {stage.sub}
-              </span>
+            <span className="mt-2.5 block text-sm font-semibold leading-tight text-slate-900">
+              {stage.title}
+            </span>
+            <span className="mt-0.5 block text-xs leading-snug text-slate-500">
+              {stage.sub}
             </span>
           </li>
         );
@@ -398,6 +402,9 @@ export function AdvanceMethod() {
               className="flex-1 space-y-4 p-4 sm:p-5 lg:p-6"
             >
               <div>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.12em] text-gold-deep">
+                  Step {active.step} · {active.shortTitle}
+                </p>
                 <h3 className="font-heading text-lg font-semibold leading-snug text-slate-950 sm:text-xl">
                   {active.title}
                 </h3>
