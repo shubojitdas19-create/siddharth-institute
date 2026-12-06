@@ -24,7 +24,6 @@ import {
   type BatchSelectionPayload,
   type TrackId,
 } from "@/data/batches";
-import { assetUrl } from "@/data/institute";
 import { cn } from "@/lib/utils";
 
 interface CoursesSectionProps {
@@ -40,24 +39,10 @@ interface AcademicSelectableItem {
   mediumTag: string;
   focus: string;
   highlights: string[];
-  photo: string;
-  photoPos: string;
   semesterNumber?: 1 | 2 | 3 | 4;
   semesterId?: string;
   accent: "navy" | "burgundy" | "gold";
 }
-
-const PHOTOS = {
-  primaryJunior: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.18.jpeg"),
-  primaryClass5: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.20.jpeg"),
-  secondaryClass: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.09 (1).jpeg"),
-  secondaryBoard: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.20 (1).jpeg"),
-  hsSemesters: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.20 (2).jpeg"),
-  hsFinal: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.18 (2).jpeg"),
-  spokenClass: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.10.jpeg"),
-  spokenStage: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.19.jpeg"),
-  specialScience: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.28.jpeg"),
-};
 
 const WING_META: Record<
   AcademicWingId,
@@ -84,34 +69,12 @@ const WING_META: Record<
   },
 };
 
-function getBatchVisual(batchId: string): { photo: string; photoPos: string } {
-  if (batchId === "class-5-em" || batchId === "class-5-bm") {
-    return { photo: PHOTOS.primaryClass5, photoPos: "object-[50%_20%]" };
-  }
-  if (
-    ["class-1-em", "class-2-em", "class-3-em", "class-4-em"].includes(batchId)
-  ) {
-    return { photo: PHOTOS.primaryJunior, photoPos: "object-[50%_20%]" };
-  }
-  if (batchId === "class-10-all") {
-    return { photo: PHOTOS.secondaryBoard, photoPos: "object-[50%_22%]" };
-  }
-  if (batchId.startsWith("class-11-sem")) {
-    return { photo: PHOTOS.hsSemesters, photoPos: "object-[50%_20%]" };
-  }
-  if (batchId === "class-12-all") {
-    return { photo: PHOTOS.hsFinal, photoPos: "object-[50%_24%]" };
-  }
-  return { photo: PHOTOS.secondaryClass, photoPos: "object-center" };
-}
-
 function getWingItems(wing: AcademicWingId): AcademicSelectableItem[] {
   const items: AcademicSelectableItem[] = [];
   for (const batch of ACADEMIC_BATCHES) {
     if (batch.wing !== wing) continue;
     if (batch.isSemesterWise && batch.semesters) {
       for (const sem of batch.semesters) {
-        const visual = getBatchVisual(sem.id);
         items.push({
           id: sem.id,
           wing,
@@ -121,15 +84,12 @@ function getWingItems(wing: AcademicWingId): AcademicSelectableItem[] {
           mediumTag: `Class 11 · Semester 0${sem.semesterNumber} of 04`,
           focus: sem.focus,
           highlights: sem.highlights,
-          photo: visual.photo,
-          photoPos: visual.photoPos,
           semesterNumber: sem.semesterNumber,
           semesterId: sem.id,
           accent: "navy",
         });
       }
     } else {
-      const visual = getBatchVisual(batch.id);
       items.push({
         id: batch.id,
         wing,
@@ -149,8 +109,6 @@ function getWingItems(wing: AcademicWingId): AcademicSelectableItem[] {
         mediumTag: batch.mediumTag,
         focus: batch.focus,
         highlights: batch.highlights,
-        photo: visual.photo,
-        photoPos: visual.photoPos,
         accent:
           batch.id === "class-5-bm"
             ? "burgundy"
@@ -222,11 +180,6 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
   const currentWingMeta = WING_META[activeWing];
 
   const activeSpoken = SPOKEN_LEVELS[activeSpokenIndex] ?? SPOKEN_LEVELS[0];
-  const spokenPhoto =
-    activeSpoken.levelNumber >= 4 ? PHOTOS.spokenStage : PHOTOS.spokenClass;
-  const spokenPhotoPos =
-    activeSpoken.levelNumber >= 4 ? "object-[50%_18%]" : "object-center";
-
   function selectAcademicItem(id: string) {
     setSelectedAcademicByWing((prev) => ({ ...prev, [activeWing]: id }));
   }
@@ -241,7 +194,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
   return (
     <section
       id="courses"
-      className="relative bg-surface-subtle py-7 sm:py-8 lg:py-10 border-b border-slate-200 overflow-x-clip"
+      className="relative bg-surface-subtle py-5 sm:py-6 lg:py-7 border-b border-slate-200 overflow-x-clip"
     >
       {/* Subtle Top Luminous Wash */}
       <div
@@ -250,25 +203,26 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
       />
 
       <div className="relative mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
-        {/* Compact Section Heading + Responsive Course Switcher */}
-        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-col gap-1.5 lg:max-w-[28rem]">
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-gold-deep sm:text-xs">
+        {/* Centered Section Heading + Responsive Course Switcher */}
+        <div className="flex flex-col items-center gap-3 text-center">
+          <div className="flex max-w-2xl flex-col items-center gap-1.5">
+            <div className="inline-flex items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-gold-deep sm:text-xs">
               <span className="h-[2px] w-5 rounded-full bg-gold" />
               <span>Courses &amp; Offline Batches</span>
+              <span className="h-[2px] w-5 rounded-full bg-gold" />
             </div>
-            <h2 className="font-heading text-2xl font-semibold leading-[1.12] text-slate-950 sm:text-3xl lg:text-[2.125rem] xl:text-[2.5rem]">
+            <h2 className="font-heading text-2xl font-semibold leading-[1.12] text-slate-950 sm:text-3xl lg:text-[2.125rem]">
               Find Your <span className="italic text-primary">Learning Path</span>
             </h2>
             <p className="max-w-[34rem] text-[13px] leading-relaxed text-slate-600 sm:text-sm">
-              Choose a school class, spoken-English level, or specialist subject batch.
+              Explore school classes, spoken-English levels, and specialist subject batches.
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Course tracks"
-            className="grid w-full grid-cols-3 gap-1 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-[0_8px_24px_-14px_rgba(15,43,91,0.16)] lg:w-[31rem] lg:shrink-0 xl:w-auto"
+            className="grid w-full max-w-2xl grid-cols-3 gap-1 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-[0_8px_24px_-14px_rgba(15,43,91,0.16)]"
           >
             {TRACK_TABS.map((tab) => {
               const isActive = activeTrack === tab.id;
@@ -921,45 +875,23 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                   className="lg:col-span-7 min-w-0 flex flex-col justify-between animate-panel-enter"
                 >
                   <div>
-                    {/* Real Campus Photo Banner with Dynamic Photo Transition */}
-                    <div className="relative overflow-hidden aspect-[16/10] sm:aspect-[16/7.4] bg-slate-900">
-                      <img
-                        key={selectedAcademic.photo}
-                        src={selectedAcademic.photo}
-                        alt={selectedAcademic.title}
-                        referrerPolicy="no-referrer"
-                        className={cn(
-                          "h-full w-full object-cover animate-image-reveal",
-                          selectedAcademic.photoPos,
-                        )}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/35 to-slate-950/15" />
-
-                      {/* Top Badges Over Photo */}
-                      <div className="absolute top-3 left-3.5 right-3.5 sm:top-3.5 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
-                        <span
-                          className={cn(
-                            "rounded-md px-2.5 py-1 text-[11px] font-bold backdrop-blur-md border shadow-xs truncate max-w-[65%]",
-                            selectedAcademic.accent === "burgundy"
-                              ? "bg-burgundy/95 text-white border-white/20"
-                              : selectedAcademic.accent === "gold"
-                              ? "bg-gold text-slate-950 border-gold/60"
-                              : "bg-primary/95 text-white border-white/20",
-                          )}
-                        >
+                    <div className="relative flex min-h-36 flex-col justify-between overflow-hidden bg-primary p-4 text-white sm:min-h-40 sm:p-6">
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 flex items-center gap-2 pr-5 opacity-20 sm:pr-8">
+                        {[0, 1, 2, 3, 4].map((step) => (
+                          <span key={step} className={cn("w-2 rounded-full bg-gold animate-eq", step === 2 && "[animation-delay:180ms]")} style={{ height: `${24 + step * 9}px` }} />
+                        ))}
+                      </div>
+                      <div className="relative flex flex-wrap items-center gap-2">
+                        <span className="rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white">
                           {selectedAcademic.mediumTag}
                         </span>
-                        <span className="rounded-md bg-slate-950/60 backdrop-blur-md px-2.5 py-1 text-[11px] font-medium text-white/95 border border-white/15 shrink-0">
-                          Offline
-                        </span>
+                        <span className="rounded-md bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white/90">Offline</span>
                       </div>
-
-                      {/* Batch Title Over Photo Bottom */}
-                      <div className="absolute inset-x-0 bottom-0 px-4 sm:px-7 pb-3.5 sm:pb-5">
-                        <p className="text-[11px] sm:text-xs font-semibold text-gold tracking-wide">
+                      <div className="relative mt-4">
+                        <p className="text-[11px] font-semibold tracking-wide text-gold sm:text-xs">
                           {currentWingMeta.label} · {currentWingMeta.range}
                         </p>
-                        <h3 className="mt-0.5 font-heading text-lg sm:text-2xl lg:text-[1.75rem] font-semibold text-white leading-tight">
+                        <h3 className="mt-0.5 max-w-[88%] font-heading text-lg font-semibold leading-tight text-white sm:text-2xl">
                           {selectedAcademic.title}
                         </h3>
                       </div>
@@ -1205,18 +1137,8 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
             <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 bg-white shadow-editorial">
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Left Visual Stage */}
-                <div className="lg:col-span-5 relative overflow-hidden bg-slate-900 min-h-[220px] sm:min-h-[290px]">
-                  <img
-                    key={spokenPhoto}
-                    src={spokenPhoto}
-                    alt={`Spoken English Level ${activeSpoken.levelNumber} offline session`}
-                    referrerPolicy="no-referrer"
-                    className={cn(
-                      "h-full w-full object-cover animate-image-reveal",
-                      spokenPhotoPos,
-                    )}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/40 to-slate-950/20" />
+                <div className="lg:col-span-5 relative overflow-hidden bg-primary min-h-[180px] sm:min-h-[240px]">
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary via-primary to-cobalt/80" />
 
                   <div className="absolute inset-0 p-4 sm:p-6 flex flex-col justify-between">
                     <div className="flex items-center justify-between">
@@ -1366,47 +1288,26 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
             {SPECIAL_SUBJECT_BATCHES.map((batch) => {
               const Icon =
                 batch.subject === "Mathematics" ? Calculator : FlaskConical;
-              const photoSrc =
-                batch.subject === "Mathematics"
-                  ? PHOTOS.secondaryClass
-                  : PHOTOS.specialScience;
-              const photoPos =
-                batch.subject === "Mathematics"
-                  ? "object-center"
-                  : "object-[50%_22%]";
-
               return (
                 <article
                   key={batch.id}
                   className="group overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 bg-white shadow-editorial flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-primary/35"
                 >
                   <div>
-                    <div className="relative overflow-hidden aspect-[16/9] sm:aspect-[16/8.5] bg-slate-900">
-                      <img
-                        src={photoSrc}
-                        alt={batch.title}
-                        referrerPolicy="no-referrer"
-                        className={cn(
-                          "h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105",
-                          photoPos,
-                        )}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/35 to-transparent" />
-
-                      <div className="absolute top-3 left-3.5 right-3.5 sm:top-3.5 sm:left-4 sm:right-4 flex items-center justify-between">
-                        <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-white/95 text-primary shadow-sm">
-                          <Icon className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
+                    <div className="flex min-h-36 flex-col justify-between gap-5 bg-primary p-4 text-white sm:min-h-40 sm:p-6">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="inline-flex size-10 items-center justify-center rounded-lg bg-white/10 text-gold">
+                          <Icon className="size-5" />
                         </span>
-                        <span className="rounded-md bg-slate-950/60 backdrop-blur-md px-2.5 py-1 text-[11px] font-semibold text-gold border border-white/15">
+                        <span className="rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white">
                           Standalone Offline Batch
                         </span>
                       </div>
-
-                      <div className="absolute inset-x-0 bottom-0 px-4 sm:px-6 pb-3.5 sm:pb-4">
-                        <p className="text-[11px] sm:text-xs font-semibold text-gold">
+                      <div>
+                        <p className="text-[11px] font-semibold text-gold sm:text-xs">
                           {batch.tagline}
                         </p>
-                        <h3 className="mt-0.5 font-heading text-xl sm:text-2xl font-semibold text-white">
+                        <h3 className="mt-0.5 font-heading text-xl font-semibold text-white sm:text-2xl">
                           {batch.title}
                         </h3>
                       </div>
