@@ -185,4 +185,20 @@ Implement Steps 1–10 in order. Establish the design system and hero before bro
 - Reduced loaded font families to the existing display serif and body sans; monospace labels now use the system monospace stack.
 - Set the root `<html>` background token to match the site canvas and avoid exposed default canvas color.
 
-**Step 2 completion check:** shared spacing tokens/utilities are in place and applied to the main site sections without changing the established brand direction. Proceed to Step 3 (homepage hero) when requested.
+**Step 2 completion check:** shared spacing tokens/utilities are in place and applied to the main site sections without changing the established brand direction.
+
+## Step 3 — Homepage hero completed
+- Rebuilt the homepage hero around a concise offline-English promise for Falakata, clear batch/admission actions, verified teaching proof points, and authentic institute photography.
+- Tuned the responsive layout and carousel controls for desktop and mobile while preserving accessible labels and reduced-motion behavior.
+- Verified the hero on desktop and mobile in the browser.
+
+**Step 3 completion check:** the institute, audience, benefit, location, and primary actions are clear at a glance; the hero is usable at mobile and desktop sizes.
+
+## Step 4 — Shared site chrome completed
+- Replaced the continuously scrolling announcement marquee with a compact, user-controlled announcement strip. Previous/next controls keep each full message readable and expose updates to assistive technology.
+- Reduced header height and simplified desktop navigation; moved the complete menu to the drawer below the desktop breakpoint, added active-page state, and kept the enquiry action prominent.
+- Shortened footer introduction copy, retained institute identity, useful links, portal actions, and direct campus contacts, and added visible focus states to footer navigation.
+- Confirmed the mobile drawer opens, links to the homepage course section, and closes after navigation.
+- Validation: `pnpm exec tsc --noEmit`, `git diff --check`, and browser review at 1280×800 desktop and 390×844 mobile. Announcement controls and mobile navigation were exercised; the clean browser session reported no runtime errors.
+
+**Step 4 completion check:** shared chrome is compact, readable, navigable by keyboard, and does not clip announcement messages at desktop or mobile sizes.

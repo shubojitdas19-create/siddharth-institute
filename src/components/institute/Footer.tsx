@@ -39,9 +39,8 @@ export function Footer({ onOpenLogin }: FooterProps) {
             </Link>
 
             <p className="max-w-sm text-sm leading-relaxed text-slate-600">
-              Premier offline English coaching institute in Falakata, Alipurduar
-              led by Centre Head Siddhartha Bhuimali. Building disciplined grammar
-              mastery, board excellence, and confident spoken fluency since 2015.
+              In-person English coaching in Falakata for school success,
+              stronger communication, and confident spoken fluency.
             </p>
 
             <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 inline-flex items-center gap-3">
@@ -64,37 +63,37 @@ export function Footer({ onOpenLogin }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-600">
               <li>
-                <Link href="/#courses" className="hover:text-primary transition-colors">
+                <Link href="/#courses" className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                   Courses &amp; Batches
                 </Link>
               </li>
               <li>
-                <Link href="/#admissions" className="hover:text-primary transition-colors">
+                <Link href="/#admissions" className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                   Offline Admissions
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-primary transition-colors">
+                <Link href="/about" className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                   About &amp; Faculty
                 </Link>
               </li>
               <li>
-                <Link href="/results" className="hover:text-primary transition-colors">
+                <Link href="/results" className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                   Results &amp; Certificates
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="hover:text-primary transition-colors">
+                <Link href="/gallery" className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                   Campus Gallery
                 </Link>
               </li>
               <li>
-                <Link href="/study-corner" className="hover:text-primary transition-colors">
+                <Link href="/study-corner" className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                   Study Corner
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-primary transition-colors">
+                <Link href="/contact" className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                   Contact Campus
                 </Link>
               </li>

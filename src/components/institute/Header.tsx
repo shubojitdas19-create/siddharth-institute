@@ -31,13 +31,17 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { label: "Courses", href: "/#courses" },
-  { label: "Admissions", href: "/#admissions" },
-  { label: "About & Faculty", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Results", href: "/results" },
   { label: "Gallery", href: "/gallery" },
   { label: "Study Corner", href: "/study-corner" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+function isCurrentNavItem(href: string, pathname: string) {
+  if (href.startsWith("/#")) return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 const LOGIN_ROLES: {
   role: PortalRole;
@@ -105,7 +109,7 @@ export function Header({ onOpenLogin }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/90 bg-white/95 backdrop-blur-md shadow-[0_2px_16px_-6px_rgba(15,43,91,0.07)]">
-      <div className="mx-auto flex h-16 sm:h-[72px] w-full max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1380px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Official Crest & Refined Brand Wordmark */}
         <Link
           href="/"
@@ -115,10 +119,10 @@ export function Header({ onOpenLogin }: HeaderProps) {
             src={INSTITUTE.logoPath}
             alt="Siddhartha Institute for English official crest"
             referrerPolicy="no-referrer"
-            className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03]"
           />
           <span className="flex flex-col leading-tight">
-            <span className="font-heading text-[15.5px] sm:text-[17.5px] font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
+            <span className="font-heading text-[15px] sm:text-base font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
               Siddhartha Institute
             </span>
             <span className="text-[10.5px] sm:text-[11px] font-semibold text-gold-deep tracking-wide">
@@ -130,17 +134,15 @@ export function Header({ onOpenLogin }: HeaderProps) {
         {/* Zone 2: Clean Single-Line Navigation Links (Desktop) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13.5px] font-medium text-slate-700"
+          className="hidden xl:flex items-center gap-4 2xl:gap-5 text-[12.5px] font-medium text-slate-700"
         >
           {NAV_LINKS.map((item) => {
-            const isActive =
-              item.href.startsWith("/#")
-                ? false
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const isActive = isCurrentNavItem(item.href, pathname);
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 data-active={isActive ? "true" : "false"}
                 className={cn(
                   "editorial-link py-1.5 whitespace-nowrap shrink-0 transition-colors",
@@ -158,7 +160,7 @@ export function Header({ onOpenLogin }: HeaderProps) {
         {/* Zone 3: Login Dropdown + Primary CTA (Desktop) & Mobile Controls */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {/* Desktop Role Login Dropdown */}
-          <div className="relative hidden md:block" ref={dropdownRef}>
+          <div className="relative hidden xl:block" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setLoginMenuOpen((prev) => !prev)}
@@ -222,7 +224,7 @@ export function Header({ onOpenLogin }: HeaderProps) {
           {/* Primary CTA */}
           <Link
             href="/#admissions"
-            className="hidden sm:inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4.5 text-[13.5px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(15,43,91,0.45)] hover:bg-navy-deep transition-all whitespace-nowrap shrink-0"
+            className="hidden xl:inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-[13px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(15,43,91,0.45)] hover:bg-navy-deep transition-all whitespace-nowrap shrink-0"
           >
             Apply / Enquire
           </Link>
@@ -233,7 +235,8 @@ export function Header({ onOpenLogin }: HeaderProps) {
               <button
                 type="button"
                 aria-label="Open navigation menu"
-                className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900 hover:bg-surface-subtle transition-colors cursor-pointer"
+                aria-expanded={mobileOpen}
+                className="inline-flex xl:hidden h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900 hover:bg-surface-subtle transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -267,17 +270,17 @@ export function Header({ onOpenLogin }: HeaderProps) {
                 {/* Primary Nav Links */}
                 <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-slate-100">
                   {NAV_LINKS.map((item) => {
-                    const isActive =
-                      !item.href.startsWith("/#") && pathname === item.href;
+                    const isActive = isCurrentNavItem(item.href, pathname);
                     return (
                       <Link
                         key={item.href}
                         href={item.href}
+                        aria-current={isActive ? "page" : undefined}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
-                          "flex min-h-11 items-center justify-between px-1 text-[15px] font-medium transition-colors",
+                          "flex min-h-11 items-center justify-between px-1 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
                           isActive
-                            ? "text-primary font-semibold"
+                            ? "border-l-2 border-primary pl-3 text-primary font-semibold"
                             : "text-slate-800 hover:text-primary",
                         )}
                       >
