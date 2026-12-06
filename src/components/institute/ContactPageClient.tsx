@@ -12,12 +12,12 @@ import {
   Loader2,
   Mail,
   MapPin,
-  MessageCircle,
   Navigation,
   Phone,
   Send,
   ShieldCheck,
 } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { INSTITUTE } from "@/data/institute";
 
 const CONTACT_TOPICS = [
@@ -178,7 +178,7 @@ export function ContactPageClient() {
               className="card-scholarly group rounded-xl border border-slate-200 bg-surface-subtle/70 hover:bg-white p-4 flex items-start gap-3.5"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-700 text-white">
-                <MessageCircle className="h-4.5 w-4.5" />
+                <WhatsAppIcon variant="mono" className="h-5 w-5" />
               </span>
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -426,7 +426,7 @@ export function ContactPageClient() {
                         rel="noopener noreferrer"
                         className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-5 text-sm font-semibold text-white hover:bg-emerald-800 transition-colors"
                       >
-                        <MessageCircle className="h-4 w-4" />
+                        <WhatsAppIcon variant="mono" className="h-4 w-4" />
                         <span>Send via WhatsApp Now</span>
                       </a>
                       <button

@@ -34,6 +34,8 @@ export function DirectorSpotlight() {
                 src={DIRECTOR_PROFILE.photoStageAction}
                 alt="Centre Head Siddhartha Bhuimali addressing students and parents on stage in Falakata"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-[50%_18%]"
               />
             </div>

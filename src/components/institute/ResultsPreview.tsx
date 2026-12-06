@@ -105,6 +105,8 @@ export function ResultsPreview() {
                       src={cert.previewImageUrl}
                       alt=""
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 h-full w-full object-contain p-2 transition-transform duration-300 ease-out group-hover:scale-[1.04] lg:p-3"
                     />
                     <span className="absolute bottom-2 right-2 hidden items-center gap-1 rounded-md bg-primary/90 px-2 py-1 text-xs font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 lg:inline-flex">
@@ -156,6 +158,8 @@ export function ResultsPreview() {
                 src={ceremonyPhoto.imageUrl}
                 alt={ceremonyPhoto.title}
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent" />
@@ -179,6 +183,8 @@ export function ResultsPreview() {
                     src={item.imageUrl}
                     alt={item.title}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-[50%_22%] transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent" />

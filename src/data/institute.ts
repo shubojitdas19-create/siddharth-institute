@@ -50,7 +50,7 @@ export const INSTITUTE = {
   brandTitle: "Siddhartha Institute for English",
   brandSubtitle: "Advance English",
   tagline: "Your Total English Solution",
-  logoPath: "/siddharth-logo.png",
+  logoPath: "/siddharth-logo.webp",
   establishedYear: 2015,
   establishedDate: "15 August 2015",
   teachingMode: "Offline Classroom Coaching",
@@ -58,6 +58,8 @@ export const INSTITUTE = {
   nicClassification: "85491 — Academic Tutoring Services",
   googleRating: "5.0",
   googleReviewCount: "20+ Verified Reviews",
+  adminPortalUrl:
+    "https://siddharth-institute.vercel.app/login?next=%2Fadmin%2Facademic-management",
   contact: {
     phoneDisplay: "+91 73845 36117",
     phoneRaw: "+917384536117",
@@ -178,9 +180,9 @@ export const DIRECTOR_PROFILE: DirectorProfile = {
   subtitle: "Senior English Educator · BA English (Hons) · D.El.Ed. · CIET-NCERT Certified",
   experienceYears: 14,
   experienceLabel: "14 Years of Dedicated Teaching Experience",
-  photoProfileCard: assetUrl("/About Teacher.jpeg"),
-  photoStageAction: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.19.jpeg"),
-  photoClassroom: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.05.jpeg"),
+  photoProfileCard: assetUrl("/About Teacher.webp"),
+  photoStageAction: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.19.webp"),
+  photoClassroom: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.05.webp"),
   education: [
     {
       degree: "B.A. in English (Honours)",

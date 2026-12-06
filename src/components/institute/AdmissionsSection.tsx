@@ -6,11 +6,11 @@ import {
   Clock,
   Mail,
   MapPin,
-  MessageSquare,
   Phone,
   Send,
   Sparkles,
 } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import {
   COURSE_TRACKS,
   getAdmissionOptionsByTrack,
@@ -186,7 +186,7 @@ export function AdmissionsSection({
               rel="noopener noreferrer"
               className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/30 px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:px-4"
             >
-              <MessageSquare className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+              <WhatsAppIcon className="h-4 w-4 shrink-0" />
               <span>WhatsApp</span>
             </a>
           </div>
@@ -262,7 +262,7 @@ export function AdmissionsSection({
                         rel="noopener noreferrer"
                         className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-deep"
                       >
-                        <MessageSquare className="h-4 w-4 text-gold" aria-hidden="true" />
+                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
                         <span>Send Summary on WhatsApp</span>
                       </a>
                       <button

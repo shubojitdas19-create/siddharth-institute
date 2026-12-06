@@ -56,7 +56,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     summary:
       "Official Government of India MSME Udyam registration recognizing Siddhartha Institute for English (Advance English) as a verified Micro Services educational enterprise in Subhash Pally, Falakata, Alipurduar.",
     pdfUrl: assetUrl("/Achievements/Udyam Registration Certificate.pdf"),
-    previewImageUrl: assetUrl("/Achievements/previews/udyam-registration.png"),
+    previewImageUrl: assetUrl("/Achievements/previews/udyam-registration.webp"),
     orientation: "portrait",
     filename: "Udyam Registration Certificate.pdf",
     featured: true,
@@ -73,7 +73,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     summary:
       "Joint certificate course organized by NCERT and Google for Education preparing forward-thinking educators to build future-ready student learning environments.",
     pdfUrl: assetUrl("/Achievements/Certificate-2.pdf"),
-    previewImageUrl: assetUrl("/Achievements/previews/certificate-2.png"),
+    previewImageUrl: assetUrl("/Achievements/previews/certificate-2.webp"),
     orientation: "landscape",
     filename: "Certificate-2.pdf",
     featured: true,
@@ -90,7 +90,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     summary:
       "Completed an 8-hour national CIET-NCERT training programme dedicated to modern pedagogy and information technology integration for English and language instruction.",
     pdfUrl: assetUrl("/Achievements/Certificate-6.pdf"),
-    previewImageUrl: assetUrl("/Achievements/previews/certificate-6.png"),
+    previewImageUrl: assetUrl("/Achievements/previews/certificate-6.webp"),
     orientation: "landscape",
     filename: "Certificate-6.pdf",
     featured: true,
@@ -107,7 +107,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     summary:
       "Specialized certification from the AI Cell of CIET-NCERT focused on integrating modern digital tools and structured AI strategies into effective language classrooms.",
     pdfUrl: assetUrl("/Achievements/Certificate-4.pdf"),
-    previewImageUrl: assetUrl("/Achievements/previews/certificate-4.png"),
+    previewImageUrl: assetUrl("/Achievements/previews/certificate-4.webp"),
     orientation: "landscape",
     filename: "Certificate-4.pdf",
     featured: true,
@@ -124,7 +124,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     summary:
       "Leadership certification jointly offered by CIET-NCERT and Google for Education on institutional quality, classroom transformation, and student-centered mentoring.",
     pdfUrl: assetUrl("/Achievements/Certificate-1.pdf"),
-    previewImageUrl: assetUrl("/Achievements/previews/certificate-1.png"),
+    previewImageUrl: assetUrl("/Achievements/previews/certificate-1.webp"),
     orientation: "landscape",
     filename: "Certificate-1.pdf",
   },
@@ -141,7 +141,7 @@ export const CERTIFICATES: CertificateRecord[] = [
       "Completed collaborative CIET-NCERT and Google for Education certification exploring interactive classroom tools and visual learning frameworks.",
     pdfUrl: assetUrl("/Achievements/Completion_Certification.pdf"),
     previewImageUrl: assetUrl(
-      "/Achievements/previews/completion-certification.png",
+      "/Achievements/previews/completion-certification.webp",
     ),
     orientation: "landscape",
     filename: "Completion_Certification.pdf",
@@ -158,7 +158,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     summary:
       "Continuous Professional Development certification demonstrating commitment to patient, empathetic, and inclusive classroom teaching for every child's individual strengths.",
     pdfUrl: assetUrl("/Achievements/Certificate-5.pdf"),
-    previewImageUrl: assetUrl("/Achievements/previews/certificate-5.png"),
+    previewImageUrl: assetUrl("/Achievements/previews/certificate-5.webp"),
     orientation: "landscape",
     filename: "Certificate-5.pdf",
   },
@@ -175,7 +175,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     summary:
       "Continuous Professional Development training equipping educators to recognize early developmental needs and nurture healthy, attentive learning habits in students.",
     pdfUrl: assetUrl("/Achievements/Certificate.pdf"),
-    previewImageUrl: assetUrl("/Achievements/previews/certificate.png"),
+    previewImageUrl: assetUrl("/Achievements/previews/certificate.webp"),
     orientation: "landscape",
     filename: "Certificate.pdf",
   },
@@ -191,7 +191,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     summary:
       "National DIKSHA certification on structured academic scheduling, classroom pacing, and helping students manage study routines and examination time effectively.",
     pdfUrl: assetUrl("/Achievements/Certificate-7.pdf"),
-    previewImageUrl: assetUrl("/Achievements/previews/certificate-7.png"),
+    previewImageUrl: assetUrl("/Achievements/previews/certificate-7.webp"),
     orientation: "landscape",
     filename: "Certificate-7.pdf",
   },
@@ -206,7 +206,7 @@ export const AWARD_CEREMONY_HIGHLIGHTS: AwardHighlight[] = [
     subtitle: "Annual Achievement Award Giving Ceremony",
     caption:
       "Siddhartha Bhuimali alongside smiling trophy and medal recipients recognized for top academic consistency and spoken English progress.",
-    imageUrl: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.18.jpeg"),
+    imageUrl: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.18.webp"),
     orientation: "landscape",
   },
   {
@@ -215,7 +215,7 @@ export const AWARD_CEREMONY_HIGHLIGHTS: AwardHighlight[] = [
     subtitle: "Annual Recognition Night · Falakata",
     caption:
       "Full cohort of prize winners, mentors, and faculty gathered on stage celebrating a year of dedicated classroom effort.",
-    imageUrl: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.18 (2).jpeg"),
+    imageUrl: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.18 (2).webp"),
     orientation: "landscape",
   },
   {
@@ -224,7 +224,7 @@ export const AWARD_CEREMONY_HIGHLIGHTS: AwardHighlight[] = [
     subtitle: "Merit Trophy Presentation",
     caption:
       "Guest of honour presenting the achievement trophy to a deserving student while parents and peers applaud from the audience.",
-    imageUrl: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.20 (2).jpeg"),
+    imageUrl: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.20 (2).webp"),
     orientation: "landscape",
   },
   {
@@ -233,7 +233,7 @@ export const AWARD_CEREMONY_HIGHLIGHTS: AwardHighlight[] = [
     subtitle: "Campus Trophy Holders",
     caption:
       "Primary and middle-school learners proudly displaying their academic trophies outside the coaching campus.",
-    imageUrl: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.28.jpeg"),
+    imageUrl: assetUrl("/photos/WhatsApp Image 2026-12-06 at 07.43.28.webp"),
     orientation: "landscape",
   },
 ];
@@ -274,5 +274,125 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: "Secondary Board Candidate",
     batchContext: "Class 10 All Mediums Batch",
     outcome: "Built error-free grammar & structured unseen comprehension speed",
+  },
+];
+
+export interface SubjectMark {
+  subject: string;
+  maxMarks: number;
+  obtained: number;
+  grade: string;
+}
+
+export interface StudentResultRecord {
+  id: string;
+  rollNo: string;
+  studentName: string;
+  batch: string;
+  examTitle: string;
+  examType: "Academic" | "Semester" | "Spoken";
+  session: string;
+  publishedDate: string;
+  percentage: number;
+  grade: string;
+  rankOrRemark: string;
+  subjects: SubjectMark[];
+}
+
+export const STUDENT_RESULTS: StudentResultRecord[] = [
+  {
+    id: "res-101",
+    rollNo: "SIE-2026-101",
+    studentName: "Ananya Das",
+    batch: "Class 11 · Semester 2",
+    examTitle: "Higher Secondary Semester 2 Mock",
+    examType: "Semester",
+    session: "2026–27",
+    publishedDate: "28 Nov 2026",
+    percentage: 94,
+    grade: "A+ (Distinction)",
+    rankOrRemark: "1st in Batch · Merit Certificate",
+    subjects: [
+      { subject: "Prose & Poetry Comprehension", maxMarks: 25, obtained: 24, grade: "A+" },
+      { subject: "Applied Grammar & Syntax", maxMarks: 25, obtained: 23, grade: "A+" },
+      { subject: "Editorial & Formal Writing", maxMarks: 25, obtained: 24, grade: "A+" },
+      { subject: "Oral & Viva Evaluation", maxMarks: 25, obtained: 23, grade: "A+" },
+    ],
+  },
+  {
+    id: "res-102",
+    rollNo: "SIE-2026-102",
+    studentName: "Rohan Chakraborty",
+    batch: "Class 10 · English Medium",
+    examTitle: "Annual Pre-Board Assessment",
+    examType: "Academic",
+    session: "2026–27",
+    publishedDate: "25 Nov 2026",
+    percentage: 91,
+    grade: "A+ (Distinction)",
+    rankOrRemark: "Top 3 · Honour Roll",
+    subjects: [
+      { subject: "Unseen Reading & Vocabulary", maxMarks: 25, obtained: 23, grade: "A+" },
+      { subject: "Voice, Narration & Clauses", maxMarks: 25, obtained: 24, grade: "A+" },
+      { subject: "Notice, Letter & Report", maxMarks: 25, obtained: 22, grade: "A" },
+      { subject: "Notebook & Class Discipline", maxMarks: 25, obtained: 22, grade: "A" },
+    ],
+  },
+  {
+    id: "res-103",
+    rollNo: "SIE-2026-103",
+    studentName: "Soham Roy",
+    batch: "Class 5 · Bengali Medium",
+    examTitle: "Annual Foundation Evaluation",
+    examType: "Academic",
+    session: "2026–27",
+    publishedDate: "22 Nov 2026",
+    percentage: 89,
+    grade: "A (Merit)",
+    rankOrRemark: "Best Progress Award",
+    subjects: [
+      { subject: "Basic Tenses & Sentence Framing", maxMarks: 25, obtained: 23, grade: "A+" },
+      { subject: "Reading & Pronunciation", maxMarks: 25, obtained: 22, grade: "A" },
+      { subject: "Paragraph & Translation", maxMarks: 25, obtained: 22, grade: "A" },
+      { subject: "Dictation & Word Building", maxMarks: 25, obtained: 22, grade: "A" },
+    ],
+  },
+  {
+    id: "res-104",
+    rollNo: "SIE-2026-104",
+    studentName: "Priya Sengupta",
+    batch: "Spoken English · Level 4",
+    examTitle: "Spoken Fluency & Stage Assessment",
+    examType: "Spoken",
+    session: "2026–27",
+    publishedDate: "20 Nov 2026",
+    percentage: 92,
+    grade: "A+ (Fluent)",
+    rankOrRemark: "Best Stage Speaker",
+    subjects: [
+      { subject: "Extempore & Stage Delivery", maxMarks: 25, obtained: 24, grade: "A+" },
+      { subject: "Role-Play & Dialogue", maxMarks: 25, obtained: 23, grade: "A+" },
+      { subject: "Pronunciation & Intonation", maxMarks: 25, obtained: 22, grade: "A" },
+      { subject: "Listening & Quick Response", maxMarks: 25, obtained: 23, grade: "A+" },
+    ],
+  },
+  {
+    id: "res-105",
+    rollNo: "SIE-2026-105",
+    studentName: "Arjun Paul",
+    batch: "Class 8 · English Medium",
+    examTitle: "Annual Pre-Board Assessment",
+    examType: "Academic",
+    session: "2026–27",
+    publishedDate: "18 Nov 2026",
+    percentage: 86,
+    grade: "A (First Class)",
+    rankOrRemark: "Consistent Performer",
+    subjects: [
+      { subject: "Reading Comprehension", maxMarks: 25, obtained: 22, grade: "A" },
+      { subject: "Grammar & Transformation", maxMarks: 25, obtained: 21, grade: "A" },
+      { subject: "Essay & Letter Writing", maxMarks: 25, obtained: 22, grade: "A" },
+      { subject: "Oral & Classwork", maxMarks: 25, obtained: 21, grade: "A" },
+    ],
   },
 ];

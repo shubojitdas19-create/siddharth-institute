@@ -1,298 +1,217 @@
-export type StudyTabId = "grammar" | "vocabulary" | "writing" | "spoken";
+export type BlogCategoryId =
+  | "all"
+  | "grammar-tricks"
+  | "writing-craft"
+  | "vocabulary"
+  | "spoken-fluency";
 
-export interface GrammarInsight {
+export interface StudyBlogPost {
   id: string;
+  title: string;
+  category: Exclude<BlogCategoryId, "all">;
+  categoryLabel: string;
+  targetClass: string;
+  publishedAt: string;
+  readTime: string;
+  excerpt: string;
+  trickTitle: string;
+  trickFormula: string;
+  commonMistake?: string;
+  correctForm?: string;
+  keyPoints: string[];
+  practicePrompt?: string;
+  practiceAnswer?: string;
+}
+
+export interface StudentDoubt {
+  id: string;
+  studentName: string;
+  studentClass: string;
   topic: string;
-  level: string;
-  ruleSummary: string;
-  commonMistake: string;
-  correctForm: string;
-  explanation: string;
-  practicePrompt: string;
-  practiceAnswer: string;
+  question: string;
+  askedAt: string;
+  principalReply?: string;
+  repliedAt?: string;
 }
 
-export interface VocabIdiomCard {
-  id: string;
-  term: string;
-  kind: "Academic Word" | "Everyday Idiom" | "Phrasal Verb";
-  pronunciation: string;
-  meaning: string;
-  exampleSentence: string;
-  synonymOrTip: string;
-}
-
-export interface BoardWritingTip {
-  id: string;
-  formatTitle: string;
-  examScope: string;
-  wordLimit: string;
-  structureSteps: string[];
-  scoringSecret: string;
-  sampleOpening: string;
-}
-
-export interface SpokenFluencyDrill {
-  id: string;
-  drillName: string;
-  spokenLevel: string;
-  duration: string;
-  objective: string;
-  steps: string[];
-  sampleCue: string;
-}
-
-export const STUDY_TABS: { id: StudyTabId; label: string; description: string }[] = [
-  {
-    id: "grammar",
-    label: "Grammar Insights",
-    description: "Clear syntax rules, common error fixes, and quick self-check exercises.",
-  },
-  {
-    id: "vocabulary",
-    label: "Daily Vocabulary & Idioms",
-    description: "Interactive flashcards—tap to reveal real-world meaning and sentence usage.",
-  },
-  {
-    id: "writing",
-    label: "Board Writing Tips",
-    description: "High-scoring structures for Class 9–12 essays, letters, reports, and notices.",
-  },
-  {
-    id: "spoken",
-    label: "Spoken Fluency Drills",
-    description: "Practical 5-minute daily speaking exercises modeled on our Falakata classroom.",
-  },
+export const BLOG_CATEGORIES: { id: BlogCategoryId; label: string }[] = [
+  { id: "all", label: "All Articles" },
+  { id: "grammar-tricks", label: "Grammar Tricks" },
+  { id: "writing-craft", label: "Board Writing" },
+  { id: "vocabulary", label: "Vocabulary & Idioms" },
+  { id: "spoken-fluency", label: "Spoken Fluency" },
 ];
 
-export const GRAMMAR_INSIGHTS: GrammarInsight[] = [
+export const STUDY_BLOG_POSTS: StudyBlogPost[] = [
   {
-    id: "grammar-present-perfect-vs-past",
-    topic: "Present Perfect vs. Simple Past",
-    level: "Classes 6–10 · Board Essential",
-    ruleSummary: "Never pair a finished past time marker ('yesterday', 'last week', 'in 2022') with 'have/has + V3'.",
+    id: "post-present-perfect-trick",
+    title: "The 5-Second Time Marker Trick: Present Perfect vs. Simple Past",
+    category: "grammar-tricks",
+    categoryLabel: "Grammar Tricks",
+    targetClass: "Classes 6–10 · Board Essential",
+    publishedAt: "04 Dec 2026",
+    readTime: "3 min read",
+    excerpt:
+      "Stop losing marks on tense fill-in-the-blanks. One simple check for finished past time words solves 90% of board questions.",
+    trickTitle: "Siddhartha Sir's Golden Rule",
+    trickFormula:
+      "If you see a finished time word (yesterday, ago, last week, in 2022) → NEVER use have/has + V3. Always use Simple Past (V2).",
     commonMistake: "I have submitted my assignment yesterday.",
     correctForm: "I submitted my assignment yesterday.",
-    explanation:
-      "Use Simple Past when the exact time in the past is stated. Use Present Perfect ('I have submitted my assignment') when the action's present result matters more than when it happened.",
-    practicePrompt: "Correct this sentence: 'She has visited Kolkata two months ago.'",
+    keyPoints: [
+      "Use Simple Past (V2) whenever the exact past time is stated.",
+      "Use Present Perfect (have/has + V3) when the result matters now and no finished time is mentioned.",
+      "Watch out for hidden time markers like 'two months ago' or 'last Sunday'.",
+    ],
+    practicePrompt: "Fix this sentence: 'She has visited Kolkata two months ago.'",
     practiceAnswer: "She visited Kolkata two months ago.",
   },
   {
-    id: "grammar-subject-verb-collective",
-    topic: "Subject-Verb Agreement with 'Either / Neither / Each'",
-    level: "Classes 8–12 · High Frequency",
-    ruleSummary: "'Each', 'Every', 'Either of', and 'Neither of' always take a singular verb even when followed by a plural noun.",
-    commonMistake: "Neither of the two essays were completed on time.",
-    correctForm: "Neither of the two essays was completed on time.",
-    explanation:
-      "The grammatical head of the phrase is 'Neither' (meaning 'not one of the two'), which is singular—so the verb must be 'was', not 'were'.",
-    practicePrompt: "Choose the right verb: 'Each of the students (has / have) received a progress report.'",
-    practiceAnswer: "Each of the students has received a progress report.",
-  },
-  {
-    id: "grammar-active-passive-modals",
-    topic: "Passive Voice with Modal Auxiliaries",
-    level: "Classes 7–11 · Transformation",
-    ruleSummary: "When converting sentences with can, should, must, or may into Passive Voice, always insert 'be' before the past participle (V3).",
+    id: "post-modal-passive-trick",
+    title: "Never Forget 'BE': Easy Formula for Modal Passive Voice",
+    category: "grammar-tricks",
+    categoryLabel: "Grammar Tricks",
+    targetClass: "Classes 7–11 · Transformation",
+    publishedAt: "01 Dec 2026",
+    readTime: "3 min read",
+    excerpt:
+      "Students frequently drop 'be' when changing can, should, must, or may into passive voice. Here is the exact 4-part formula.",
+    trickTitle: "4-Part Passive Formula",
+    trickFormula: "Object + Modal (can / should / must / may) + be + V3 (+ by Subject)",
     commonMistake: "Regular practice must done to build fluency.",
     correctForm: "Regular practice must be done to build fluency.",
-    explanation:
-      "Formula: Object + Modal (can/should/must/may) + be + V3 (+ by Subject). Missing 'be' is the single most common exam deduction in voice change.",
+    keyPoints: [
+      "Identify the object first and bring it to the front.",
+      "Keep the exact modal verb unchanged (should stays should).",
+      "Always insert 'be' right before the third form of the verb (V3).",
+    ],
     practicePrompt: "Change into passive: 'Students should revise grammar rules daily.'",
     practiceAnswer: "Grammar rules should be revised daily by students.",
   },
   {
-    id: "grammar-conditionals-type-2",
-    topic: "Second Conditional for Hypotheticals",
-    level: "Classes 9–12 · Advance English",
-    ruleSummary: "In formal English, use 'were' (not 'was') in unreal 'If' clauses paired with 'would + base verb'.",
-    commonMistake: "If I would know the answer, I will tell you.",
-    correctForm: "If I knew the answer, I would tell you.",
-    explanation:
-      "Keep 'would' out of the 'If' clause. Pattern: If + Simple Past (or 'were'), Subject + would + V1.",
-    practicePrompt: "Complete cleanly: 'If she ___ (be) the class monitor, she ___ (organize) a debate.'",
-    practiceAnswer: "If she were the class monitor, she would organize a debate.",
+    id: "post-subject-verb-neither",
+    title: "Why 'Neither of the Boys' Always Takes a Singular Verb",
+    category: "grammar-tricks",
+    categoryLabel: "Grammar Tricks",
+    targetClass: "Classes 8–12 · High Frequency",
+    publishedAt: "27 Nov 2026",
+    readTime: "2 min read",
+    excerpt:
+      "Don't get fooled by the plural noun right before the verb. Learn how to spot the real grammatical subject in seconds.",
+    trickTitle: "Look Before 'OF' Trick",
+    trickFormula:
+      "Each / Every / Either of / Neither of + Plural Noun → ALWAYS Singular Verb (is, was, has).",
+    commonMistake: "Neither of the two essays were completed on time.",
+    correctForm: "Neither of the two essays was completed on time.",
+    keyPoints: [
+      "Ignore the plural noun after 'of' when choosing the verb.",
+      "'Neither' means 'not even one', so the subject is singular.",
+      "Same rule applies to 'Each of the students has...' and 'One of my friends is...'.",
+    ],
+    practicePrompt:
+      "Choose the right verb: 'Each of the students (has / have) received a report.'",
+    practiceAnswer: "Each of the students has received a report.",
   },
   {
-    id: "grammar-narration-universal",
-    topic: "Indirect Speech & Universal Truths",
-    level: "Classes 8–12 · Board & Semester",
-    ruleSummary: "Even when the reporting verb is in the past ('said'), universal truths and scientific facts remain in the Simple Present tense.",
-    commonMistake: "The teacher said that honesty was the best policy.",
-    correctForm: "The teacher said that honesty is the best policy.",
-    explanation:
-      "Tenses normally shift backward in reported speech, but unchanging truths, proverbs, and scientific laws keep their present tense form.",
-    practicePrompt: "Convert to indirect speech: Siddhartha Sir said, 'Reading sharpens critical thinking.'",
-    practiceAnswer: "Siddhartha Sir said that reading sharpens critical thinking.",
+    id: "post-formal-letter-blueprint",
+    title: "Full-Marks Formal Letter Blueprint for Classes 9–12",
+    category: "writing-craft",
+    categoryLabel: "Board Writing",
+    targetClass: "Classes 9–12 · Madhyamik & HS",
+    publishedAt: "22 Nov 2026",
+    readTime: "4 min read",
+    excerpt:
+      "Examiners award format marks in the first 10 seconds. Use this clean 3-paragraph structure for Editorial and Official letters.",
+    trickTitle: "3-Paragraph Body Blueprint",
+    trickFormula:
+      "Para 1: Purpose ('Through the columns of your esteemed daily...') → Para 2: 2–3 Specific Causes/Effects → Para 3: Clear Action Request",
+    keyPoints: [
+      "Keep your Subject line crisp (5 to 7 words maximum) and underline it neatly.",
+      "Stick to 120–150 words so your letter stays sharp and error-free.",
+      "End with 'Yours faithfully,' or 'Yours sincerely,' matching the salutation.",
+    ],
+    practicePrompt:
+      "Sample Opening Line: 'Through the columns of your esteemed daily, I wish to draw the kind attention of the concerned authorities to...'",
+    practiceAnswer:
+      "Memorize this opening line cleanly—it works for almost any Editorial Letter topic in board exams.",
+  },
+  {
+    id: "post-idioms-writing-upgrade",
+    title: "5 High-Impact Idioms That Upgrade Your Essays & Speeches",
+    category: "vocabulary",
+    categoryLabel: "Vocabulary & Idioms",
+    targetClass: "All Batches · Spoken & Writing",
+    publishedAt: "18 Nov 2026",
+    readTime: "3 min read",
+    excerpt:
+      "Replacing plain words with natural idioms makes your compositions and speeches stand out immediately.",
+    trickTitle: "Quality Over Quantity",
+    trickFormula:
+      "Use at most 1 or 2 natural idioms per essay—never force them where they don't fit.",
+    keyPoints: [
+      "Leave no stone unturned — Try every possible way ('She left no stone unturned to top her board exam.')",
+      "A blessing in disguise — Something bad at first that brings good later.",
+      "Burn the midnight oil — Study or work late into the night.",
+      "Hit the nail on the head — Say or identify the exact truth.",
+      "In the long run — Over a long period of time ('Daily reading pays off in the long run.')",
+    ],
+  },
+  {
+    id: "post-60-second-spoken-mirror",
+    title: "The 60-Second Topic Talk: Break Stage Hesitation at Home",
+    category: "spoken-fluency",
+    categoryLabel: "Spoken Fluency",
+    targetClass: "Levels 1–5 · Spoken English",
+    publishedAt: "14 Nov 2026",
+    readTime: "3 min read",
+    excerpt:
+      "You don't need a partner to practice speaking daily. Follow our Falakata classroom 3-step method for just 60 seconds a day.",
+    trickTitle: "Point → Reason → Example",
+    trickFormula:
+      "15s: State your main point → 30s: Give 1 clear reason → 15s: Share 1 real-life example.",
+    keyPoints: [
+      "Never memorize a speech word-for-word—think in 3 simple bullet ideas.",
+      "If you forget a big word, use a simpler English word instead of switching languages.",
+      "Practice aloud in front of a mirror for 60 seconds every evening.",
+    ],
   },
 ];
 
-export const VOCAB_IDIOM_CARDS: VocabIdiomCard[] = [
+export const INITIAL_STUDENT_DOUBTS: StudentDoubt[] = [
   {
-    id: "vocab-articulate",
-    term: "Articulate",
-    kind: "Academic Word",
-    pronunciation: "/ɑːˈtɪk.jʊ.lət/",
-    meaning: "Able to express ideas and feelings clearly, effectively, and smoothly in speech or writing.",
-    exampleSentence: "After six months of stage practice, Riya became a remarkably articulate speaker.",
-    synonymOrTip: "Synonyms: eloquent, fluent, lucid",
+    id: "doubt-1",
+    studentName: "Ananya Roy",
+    studentClass: "Class 10 · English Medium",
+    topic: "Grammar Tricks",
+    question:
+      "Sir, when we change 'He said, \"The sun rises in the east.\"' into Indirect Speech, why don't we change 'rises' to 'rose'?",
+    askedAt: "2 days ago",
+    principalReply:
+      "Great question, Ananya! Because 'The sun rises in the east' is a universal truth (always true even today), the tense inside the quotation never shifts to past. So it remains: He said that the sun rises in the east.",
+    repliedAt: "1 day ago",
   },
   {
-    id: "vocab-meticulous",
-    term: "Meticulous",
-    kind: "Academic Word",
-    pronunciation: "/məˈtɪk.jʊ.ləs/",
-    meaning: "Showing great attention to detail; very careful, thorough, and precise.",
-    exampleSentence: "Meticulous notebook revision helped him eliminate careless spelling mistakes.",
-    synonymOrTip: "Great for essays describing disciplined study habits.",
+    id: "doubt-2",
+    studentName: "Rohan Das",
+    studentClass: "Class 11 · Semester 2",
+    topic: "Board Writing",
+    question:
+      "Sir, in a Notice Writing question, should we always draw a box around the notice, and how many words should the body be?",
+    askedAt: "4 days ago",
+    principalReply:
+      "Yes, Rohan—always draw a neat rectangular box using a pencil and ruler! Keep the body strictly around 50 words, covering Date, Time, Venue, and Who can participate.",
+    repliedAt: "3 days ago",
   },
   {
-    id: "vocab-break-the-ice",
-    term: "Break the ice",
-    kind: "Everyday Idiom",
-    pronunciation: "Idiom · Conversation",
-    meaning: "To do or say something friendly that removes nervousness and starts a comfortable conversation.",
-    exampleSentence: "A short word-building game at the start of class helped new students break the ice.",
-    synonymOrTip: "Ideal for Spoken English storytelling & group discussions.",
-  },
-  {
-    id: "vocab-persevere",
-    term: "Persevere",
-    kind: "Academic Word",
-    pronunciation: "/ˌpɜː.sɪˈvɪər/",
-    meaning: "To continue steadily along a difficult path despite challenges or slow initial progress.",
-    exampleSentence: "You are growing even when it feels slow—persevere with daily reading.",
-    synonymOrTip: "Noun form: Perseverance (high-value board essay word).",
-  },
-  {
-    id: "vocab-burn-midnight-oil",
-    term: "Burn the midnight oil",
-    kind: "Everyday Idiom",
-    pronunciation: "Idiom · Academic",
-    meaning: "To study or work attentively late into the night with sincere dedication.",
-    exampleSentence: "Higher Secondary students burned the midnight oil before their final semester mock tests.",
-    synonymOrTip: "Pair with disciplined time management in essays.",
-  },
-  {
-    id: "vocab-brush-up-on",
-    term: "Brush up on",
-    kind: "Phrasal Verb",
-    pronunciation: "Phrasal Verb",
-    meaning: "To quickly review and improve knowledge or a skill you learned earlier.",
-    exampleSentence: "Before the oral presentation, brush up on your phrasal verbs and transition words.",
-    synonymOrTip: "Formal equivalent: revise / refresh.",
-  },
-];
-
-export const BOARD_WRITING_TIPS: BoardWritingTip[] = [
-  {
-    id: "writing-formal-editorial-letter",
-    formatTitle: "Editorial & Official Letters",
-    examScope: "Classes 9, 10, 11 & 12 (WBBSE / WBCHSE / CBSE)",
-    wordLimit: "120 – 150 Words",
-    structureSteps: [
-      "Header Block: Sender's address, crisp date (e.g., 14 November 2026), Recipient designation & address.",
-      "Subject Line: 6–9 sharp words summarizing the exact civic or academic issue.",
-      "Body in 3 Balanced Paragraphs: (1) Purpose of writing, (2) Concrete causes & impact, (3) Practical suggestions.",
-      "Formal Sign-off: 'Yours sincerely,' / 'Yours truly,' with full name and neat spacing.",
-    ],
-    scoringSecret:
-      "Examiners award immediate impression marks for clean left-aligned layout and a concise, underline-free Subject line.",
-    sampleOpening:
-      "Through the columns of your esteemed daily, I wish to draw the attention of the concerned authorities to...",
-  },
-  {
-    id: "writing-newspaper-report",
-    formatTitle: "Event & Newspaper Report Writing",
-    examScope: "Classes 10 & 12 Board Examinations",
-    wordLimit: "150 – 180 Words",
-    structureSteps: [
-      "Headline: Short, active, present-tense or verbless title (never a full sentence with a period).",
-      "Byline & Dateline: 'By a Staff Reporter' followed by 'Falakata, 18 November:' at the start of paragraph 1.",
-      "Lead Paragraph: Answer Who, What, When, and Where in the very first two sentences using Past Tense.",
-      "Body & Closing: Add eye-witness or chief guest quotes in paragraph 2, and conclude with the outcome.",
-    ],
-    scoringSecret:
-      "Keep tone strictly objective—avoid 'I' or 'We' inside newspaper reports.",
-    sampleOpening:
-      "Falakata, 18 November: A vibrant Annual Achievement Award Ceremony was organized at Subhash Pally yesterday to honour meritorious school learners...",
-  },
-  {
-    id: "writing-unseen-comprehension",
-    formatTitle: "Unseen Passage High-Speed Strategy",
-    examScope: "All Classes (5–12) & Class 11 Semesters",
-    wordLimit: "20–25 Minutes Time Budget",
-    structureSteps: [
-      "Read the Questions First: Spend 90 seconds scanning what the questions ask before reading the full text.",
-      "Underline Anchor Keywords: Mark dates, proper nouns, cause-effect words ('however', 'consequently').",
-      "Write in Your Own Syntax: Avoid blindly copying huge lines; match the tense of the question.",
-      "Vocabulary Hunt: Always check the word's part of speech (noun/verb/adjective) before selecting its synonym from the passage.",
-    ],
-    scoringSecret:
-      "Matching the exact tense and part of speech recovers 3–5 marks students commonly lose in unseen sections.",
-    sampleOpening:
-      "Tip: For 'Find a word from the passage meaning...', verify that an adjective clue is answered only with an adjective.",
-  },
-  {
-    id: "writing-precis-paragraph",
-    formatTitle: "Structured Paragraph & Précis Craft",
-    examScope: "Classes 8–12 & Semester Assessments",
-    wordLimit: "1/3rd Original Length (Précis) · 120 Words (Paragraph)",
-    structureSteps: [
-      "Topic Sentence: State the central idea boldly in line one.",
-      "Supporting Evidence: Include 2–3 logical points connected with transitions ('Furthermore', 'Consequently', 'In contrast').",
-      "Zero Redundancy (Précis): Remove decorative examples, quotations, and repeated statistics.",
-      "Memorable Clincher: End with a forward-looking closing sentence that echoes your opening theme.",
-    ],
-    scoringSecret:
-      "Never introduce outside opinions in a précis—compress only the author's original ideas in third-person indirect form.",
-    sampleOpening:
-      "Reading is a transformative habit that opens the gateway to boundless knowledge, disciplined imagination, and lasting academic clarity.",
-  },
-];
-
-export const SPOKEN_FLUENCY_DRILLS: SpokenFluencyDrill[] = [
-  {
-    id: "drill-mirror-60",
-    drillName: "The 60-Second Daily Reflection Drill",
-    spokenLevel: "Level 2–3 · Basic to Intermediate",
-    duration: "5 Minutes Daily",
-    objective: "Train your brain to form English thoughts directly without translating word-by-word from Bengali or Hindi.",
-    steps: [
-      "Stand upright in front of a mirror each evening after school.",
-      "Speak continuously for 60 seconds describing three things you learned or noticed today.",
-      "Do not stop to fix minor errors—focus on steady rhythm and clear ending consonants.",
-      "Repeat the same reflection a second time to notice how much smoother your second attempt flows.",
-    ],
-    sampleCue: "Prompt: 'Today in school, the most interesting moment was when...'",
-  },
-  {
-    id: "drill-read-aloud-shadow",
-    drillName: "Expressive Read-Aloud & Pause Control",
-    spokenLevel: "Level 1–3 · Phonics & Reading Flow",
-    duration: "8 Minutes Daily",
-    objective: "Build crisp pronunciation, natural breath pauses at commas/periods, and voice confidence.",
-    steps: [
-      "Pick one 12-line English paragraph from a textbook or storybook.",
-      "Read it aloud at 80% speed—clearly pronouncing final '-s', '-ed', and 'th' sounds.",
-      "Pause for half a beat at commas and a full beat at periods so your voice never rushes.",
-      "Close the book and summarize the paragraph in 3 spoken sentences of your own.",
-    ],
-    sampleCue: "Classroom rule: Clear, calm speed always sounds more fluent than fast, mumbled speech.",
-  },
-  {
-    id: "drill-prep-speech",
-    drillName: "P.R.E.P. Stage Speech Framework",
-    spokenLevel: "Level 4–5 · Upper-Intermediate & Advanced",
-    duration: "10 Minutes · Stage Prep",
-    objective: "Organize impromptu speeches, debates, and interview answers in under 15 seconds.",
-    steps: [
-      "P (Point): State your main view clearly in one crisp sentence.",
-      "R (Reason): Explain why you hold that view ('The primary reason is...').",
-      "E (Example): Share one relatable real-life or classroom example.",
-      "P (Point Restated): Close cleanly with a confident summary line.",
-    ],
-    sampleCue: "Try P.R.E.P. on: 'Why offline classroom learning builds stronger habits than studying alone.'",
+    id: "doubt-3",
+    studentName: "Sneha Paul",
+    studentClass: "Spoken Level 3",
+    topic: "Spoken Fluency",
+    question:
+      "Sir, I understand English grammar well, but my mind goes blank when someone asks me a question suddenly in English. How should I start?",
+    askedAt: "5 days ago",
+    principalReply:
+      "Start with a 2-second 'thinking bridge' like 'That's an interesting question...' or 'In my opinion...'. It gives your brain time to form the first sentence without panic. Practice our 60-Second Topic Talk daily!",
+    repliedAt: "4 days ago",
   },
 ];

@@ -13,6 +13,7 @@ import { DirectorSpotlight } from "./DirectorSpotlight";
 import { ResultsPreview } from "./ResultsPreview";
 import { GalleryPreview } from "./GalleryPreview";
 import { AdmissionsSection } from "./AdmissionsSection";
+import { MotionReveal } from "./MotionReveal";
 
 export function HomePageClient() {
   const [track, setTrack] = useState<TrackId>("academic");
@@ -49,19 +50,31 @@ export function HomePageClient() {
   return (
     <>
       <Hero />
-      <CoursesSection onSelectBatch={handleSelectBatch} />
-      <AdvanceMethod />
-      <DirectorSpotlight />
-      <ResultsPreview />
-      <GalleryPreview />
-      <AdmissionsSection
-        track={track}
-        batchId={batchId}
-        syncedLabel={syncedLabel}
-        formResetKey={formResetKey}
-        onTrackChange={handleTrackChange}
-        onBatchChange={handleBatchChange}
-      />
+      <MotionReveal>
+        <CoursesSection onSelectBatch={handleSelectBatch} />
+      </MotionReveal>
+      <MotionReveal>
+        <AdvanceMethod />
+      </MotionReveal>
+      <MotionReveal>
+        <DirectorSpotlight />
+      </MotionReveal>
+      <MotionReveal>
+        <ResultsPreview />
+      </MotionReveal>
+      <MotionReveal>
+        <GalleryPreview />
+      </MotionReveal>
+      <MotionReveal>
+        <AdmissionsSection
+          track={track}
+          batchId={batchId}
+          syncedLabel={syncedLabel}
+          formResetKey={formResetKey}
+          onTrackChange={handleTrackChange}
+          onBatchChange={handleBatchChange}
+        />
+      </MotionReveal>
     </>
   );
 }

@@ -10,7 +10,6 @@ import {
   Film,
   MapPin,
   Play,
-  Sparkles,
   ZoomIn,
 } from "lucide-react";
 import {
@@ -27,6 +26,8 @@ import {
   type GalleryItem,
 } from "@/data/gallery";
 import { INSTITUTE } from "@/data/institute";
+import { cn } from "@/lib/utils";
+import { MotionReveal } from "./MotionReveal";
 
 type FilterId = "all" | GalleryCategory;
 
@@ -97,9 +98,9 @@ export function GalleryPageClient() {
 
   return (
     <div className="bg-white">
-      {/* 1. EDITORIAL HEADER */}
-      <section className="bg-white border-b border-slate-200 section-padding-compact overflow-x-clip">
-        <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-7">
+      {/* 1. COMPACT EDITORIAL HEADER */}
+      <section className="border-b border-slate-200 bg-gradient-to-b from-surface-subtle/60 to-white py-5 sm:py-7">
+        <div className="site-container space-y-3 sm:space-y-4">
           <nav
             aria-label="Breadcrumb"
             className="flex items-center gap-2 text-xs font-medium text-slate-500"
@@ -108,115 +109,102 @@ export function GalleryPageClient() {
               Home
             </Link>
             <span className="text-slate-300">/</span>
-            <span className="text-primary font-semibold">
-              Photo &amp; Video Gallery
-            </span>
+            <span className="font-semibold text-primary">Gallery</span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">
-                <span className="h-[2px] w-5 rounded-full bg-gold" />
-                <span>Real Offline Classrooms &amp; Annual Stage Moments</span>
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div className="space-y-1.5 sm:space-y-2">
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-deep sm:text-xs">
+                <span className="h-[2px] w-4 rounded-full bg-gold" />
+                <span>Campus Gallery · Falakata</span>
               </div>
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-[3.05rem] font-semibold leading-[1.09] text-slate-950">
-                Inside Our Falakata Campus &amp;{" "}
-                <span className="italic text-primary">Annual Celebrations</span>
+              <h1 className="font-heading text-[1.75rem] font-semibold leading-[1.1] text-slate-950 sm:text-4xl lg:text-[2.65rem]">
+                Campus Life &amp;{" "}
+                <span className="italic text-primary">Annual Awards</span>
               </h1>
-              <p className="text-sm sm:text-base leading-relaxed text-slate-600 max-w-2xl">
-                Every photo and classroom reel below is captured straight from
-                our offline batches in Subhash Pally, Falakata—showing real
-                notebooks, uniformed classroom discipline, and our Annual
-                Achievement Award Giving Ceremonies.
+              <p className="max-w-xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+                Authentic offline classrooms, spoken sessions, and Annual
+                Achievement Award moments from Subhash Pally, Falakata.
               </p>
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-3 gap-2.5">
-              <div className="rounded-xl border border-slate-200 bg-surface-subtle/80 p-3.5 text-center sm:text-left">
-                <p className="font-heading text-2xl font-semibold text-primary leading-none">
-                  {PHOTO_COUNT}
-                </p>
-                <p className="mt-1.5 text-[11.5px] font-semibold text-slate-700 leading-snug">
-                  Real Campus Photos
-                </p>
-              </div>
-              <div className="rounded-xl border border-slate-200 bg-surface-subtle/80 p-3.5 text-center sm:text-left">
-                <p className="font-heading text-2xl font-semibold text-primary leading-none">
-                  {VIDEO_ITEMS.length}
-                </p>
-                <p className="mt-1.5 text-[11.5px] font-semibold text-slate-700 leading-snug">
-                  Classroom Reels
-                </p>
-              </div>
-              <div className="rounded-xl border border-slate-200 bg-surface-subtle/80 p-3.5 text-center sm:text-left">
-                <p className="font-heading text-2xl font-semibold text-primary leading-none">
-                  100%
-                </p>
-                <p className="mt-1.5 text-[11.5px] font-semibold text-slate-700 leading-snug">
-                  Authentic Offline
-                </p>
-              </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs">
+                <Camera className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <span>{PHOTO_COUNT} Photos</span>
+              </span>
+              <a
+                href="#videos"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:border-primary/40 hover:text-primary"
+              >
+                <Film className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
+                <span>{VIDEO_ITEMS.length} Reels</span>
+              </a>
+              <span className="inline-flex items-center rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
+                100% Real Offline
+              </span>
             </div>
           </div>
         </div>
       </section>
 
       {/* 2. FEATURED CLASSROOM VIDEO REELS */}
+      <MotionReveal>
       <section
         id="videos"
-        className="bg-surface-subtle border-b border-slate-200 section-padding overflow-x-clip"
+        className="border-b border-slate-200 bg-surface-subtle section-padding-compact"
       >
-        <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div className="space-y-1.5">
+        <div className="site-container space-y-5">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.13em] text-gold-deep">
-                <Film className="h-3.5 w-3.5" />
-                <span>Live Offline Classroom Reels ({VIDEO_ITEMS.length})</span>
+                <Film className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Classroom Reels ({VIDEO_ITEMS.length})</span>
               </div>
-              <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-slate-950">
+              <h2 className="font-heading text-2xl font-semibold text-slate-950 sm:text-3xl">
                 Watch Our{" "}
                 <span className="italic text-primary">
                   Classrooms in Action
                 </span>
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600">
-              Tap either reel to watch with sound in our classroom player.
+            <p className="text-xs text-slate-600 sm:text-sm">
+              Tap a reel to play with audio.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 sm:gap-5">
             {VIDEO_ITEMS.map((video, idx) => (
               <button
                 key={video.id}
                 type="button"
                 onClick={() => setActiveVideoIndex(idx)}
-                className="group text-left overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-editorial transition-all focus:outline-none focus:ring-2 focus:ring-primary"
+                className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-xs transition-all hover:shadow-editorial focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <div className="relative aspect-[16/9] bg-slate-950 overflow-hidden">
+                <div className="relative aspect-[16/9] overflow-hidden bg-slate-950">
                   <img
                     src={video.poster}
                     alt={video.title}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-slate-950/40 group-hover:bg-slate-950/30 transition-colors" />
-                  <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                    <span className="rounded-md bg-primary/95 px-2.5 py-1 text-[10.5px] font-semibold text-gold border border-white/15">
-                      Reel 0{idx + 1} · {video.dateLabel}
+                  <div className="absolute inset-0 bg-slate-950/35 transition-colors group-hover:bg-slate-950/25" />
+                  <span className="absolute top-3 left-3 rounded-md border border-white/15 bg-primary/95 px-2.5 py-1 text-[10.5px] font-semibold text-gold">
+                    Reel 0{idx + 1} · {video.dateLabel}
+                  </span>
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="flex h-13 w-13 items-center justify-center rounded-full bg-gold text-slate-950 shadow-xl transition-transform duration-300 group-hover:scale-110 sm:h-15 sm:w-15">
+                      <Play className="ml-0.5 h-5 w-5 fill-current sm:h-6 sm:w-6" />
                     </span>
-                  </div>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-gold text-slate-950 shadow-xl transition-transform duration-300 group-hover:scale-110">
-                      <Play className="h-6 w-6 fill-current ml-0.5" />
-                    </span>
-                  </div>
+                  </span>
                 </div>
-                <div className="p-5 space-y-1.5">
-                  <h3 className="font-heading text-lg font-semibold text-slate-950 group-hover:text-primary transition-colors">
+                <div className="space-y-1 p-4 sm:p-5">
+                  <h3 className="font-heading text-base font-semibold text-slate-950 transition-colors group-hover:text-primary sm:text-lg">
                     {video.title}
                   </h3>
-                  <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600">
+                  <p className="line-clamp-2 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
                     {video.caption}
                   </p>
                 </div>
@@ -225,37 +213,36 @@ export function GalleryPageClient() {
           </div>
         </div>
       </section>
+      </MotionReveal>
 
-      {/* 3. COMPLETE FILTERABLE PHOTO & VIDEO ARCHIVE */}
-      <section className="bg-white border-b border-slate-200 section-padding overflow-x-clip">
-        <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-7">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="space-y-1.5">
+      {/* 3. FILTERABLE PHOTO & VIDEO ARCHIVE */}
+      <MotionReveal>
+      <section className="border-b border-slate-200 bg-white section-padding-compact">
+        <div className="site-container space-y-5">
+          <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
+            <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.13em] text-gold-deep">
-                <Camera className="h-3.5 w-3.5" />
+                <Camera className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Complete Campus Archive</span>
               </div>
-              <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-slate-950">
+              <h2 className="font-heading text-2xl font-semibold text-slate-950 sm:text-3xl">
                 Browse by{" "}
                 <span className="italic text-primary">Campus Moment</span>
               </h2>
             </div>
 
-            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-surface-subtle px-3.5 py-2 text-xs font-semibold text-slate-700 self-start lg:self-auto">
-              <Sparkles className="h-3.5 w-3.5 text-gold-deep shrink-0" />
-              <span>
-                Showing{" "}
-                <strong className="text-primary">{filteredItems.length}</strong>{" "}
-                of {GALLERY_ITEMS.length} items
-              </span>
-            </div>
+            <p className="text-xs font-semibold text-slate-600">
+              Showing{" "}
+              <span className="text-primary">{filteredItems.length}</span> of{" "}
+              {GALLERY_ITEMS.length} items
+            </p>
           </div>
 
-          {/* Mobile-Safe Zero-Clip Category Grid */}
+          {/* Responsive Filter Pills */}
           <div
             role="tablist"
             aria-label="Filter gallery by category"
-            className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2"
+            className="flex flex-wrap gap-2"
           >
             {GALLERY_CATEGORIES.map((cat) => {
               const count =
@@ -270,19 +257,21 @@ export function GalleryPageClient() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleSelectCategory(cat.id)}
-                  className={`inline-flex h-10 items-center justify-center sm:justify-start gap-2 rounded-lg border px-3 sm:px-4 text-xs font-semibold transition-all ${
+                  className={cn(
+                    "inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-lg border px-3 text-xs font-semibold transition-all sm:px-3.5",
                     active
-                      ? "border-primary bg-primary text-white shadow-sm"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-primary/40 hover:text-primary"
-                  }`}
+                      ? "border-primary bg-primary text-white shadow-xs"
+                      : "border-slate-200 bg-surface-subtle text-slate-700 hover:border-primary/40 hover:bg-white hover:text-primary",
+                  )}
                 >
-                  <span className="truncate">{cat.label}</span>
+                  <span>{cat.label}</span>
                   <span
-                    className={`font-mono text-[10.5px] px-1.5 py-0.5 rounded ${
+                    className={cn(
+                      "rounded px-1.5 py-0.5 font-mono text-[10.5px]",
                       active
                         ? "bg-white/15 text-gold"
-                        : "bg-surface-subtle text-slate-500"
-                    }`}
+                        : "bg-white text-slate-500",
+                    )}
                   >
                     {count}
                   </span>
@@ -291,8 +280,8 @@ export function GalleryPageClient() {
             })}
           </div>
 
-          {/* Uniform Crisp Media Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+          {/* 2-Col Mobile / 3-4 Col Desktop Media Grid */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4 xl:gap-5">
             {filteredItems.map((item) => {
               const isVideo = item.type === "video";
               return (
@@ -300,43 +289,46 @@ export function GalleryPageClient() {
                   key={item.id}
                   type="button"
                   onClick={() => openMedia(item)}
-                  className="group card-scholarly text-left flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-xs transition-all hover:shadow-editorial focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:rounded-2xl"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
                     <img
                       src={isVideo ? item.poster : item.src}
                       alt={item.title}
                       referrerPolicy="no-referrer"
-                      className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] ${
+                      loading="lazy"
+                      decoding="async"
+                      className={cn(
+                        "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]",
                         item.orientation === "portrait"
-                          ? "object-[50%_20%]"
-                          : "object-center"
-                      }`}
+                          ? "object-[50%_18%]"
+                          : "object-center",
+                      )}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
 
-                    <span className="absolute top-2.5 left-2.5 rounded-md bg-primary/90 backdrop-blur-sm px-2 py-0.5 text-[10px] font-semibold text-gold border border-white/15">
+                    <span className="hidden sm:inline-block absolute top-2.5 left-2.5 rounded-md border border-white/15 bg-primary/90 px-2 py-0.5 text-[10px] font-semibold text-gold backdrop-blur-sm">
                       {item.dateLabel ?? item.category}
                     </span>
 
                     {isVideo ? (
                       <span className="absolute inset-0 flex items-center justify-center">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-slate-950 shadow-lg group-hover:scale-110 transition-transform">
-                          <Play className="h-5 w-5 fill-current ml-0.5" />
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold text-slate-950 shadow-lg transition-transform group-hover:scale-110 sm:h-12 sm:w-12">
+                          <Play className="ml-0.5 h-4 w-4 fill-current sm:h-5 sm:w-5" />
                         </span>
                       </span>
                     ) : (
-                      <span className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-md bg-white/90 text-primary opacity-95 group-hover:bg-primary group-hover:text-white transition-colors">
-                        <ZoomIn className="h-3.5 w-3.5" />
+                      <span className="absolute right-2 bottom-2 flex h-7 w-7 items-center justify-center rounded-md bg-white/90 text-primary transition-colors group-hover:bg-primary group-hover:text-white sm:right-2.5 sm:bottom-2.5">
+                        <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                     )}
                   </div>
 
-                  <div className="p-4 flex-1 flex flex-col justify-between space-y-1.5">
-                    <h3 className="font-heading text-[15px] font-semibold leading-snug text-slate-950 group-hover:text-primary transition-colors">
+                  <div className="flex flex-1 flex-col justify-between space-y-1 p-3 sm:p-4">
+                    <h3 className="line-clamp-2 font-heading text-[13px] font-semibold leading-snug text-slate-950 transition-colors group-hover:text-primary sm:text-[15px]">
                       {item.title}
                     </h3>
-                    <p className="text-[11.5px] leading-relaxed text-slate-600 line-clamp-2">
+                    <p className="hidden line-clamp-2 text-[11.5px] leading-relaxed text-slate-600 sm:block">
                       {item.caption}
                     </p>
                   </div>
@@ -346,39 +338,39 @@ export function GalleryPageClient() {
           </div>
         </div>
       </section>
+      </MotionReveal>
 
       {/* 4. CAMPUS VISIT CTA */}
-      <section className="bg-surface-subtle section-padding">
-        <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-primary text-white p-6 sm:p-10 shadow-editorial flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
+      <section className="bg-surface-subtle section-padding-compact">
+        <div className="site-container">
+          <div className="flex flex-col justify-between gap-5 rounded-2xl bg-primary p-6 text-white shadow-editorial sm:p-9 lg:flex-row lg:items-center">
+            <div className="max-w-2xl space-y-2">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold">
-                <MapPin className="h-4 w-4" />
+                <MapPin className="h-4 w-4" aria-hidden="true" />
                 <span>{INSTITUTE.contact.shortAddress}</span>
               </div>
-              <h2 className="font-heading text-2xl sm:text-3xl font-semibold leading-tight text-white">
+              <h2 className="font-heading text-2xl font-semibold leading-tight text-white sm:text-3xl">
                 Experience Our{" "}
                 <span className="italic text-gold">
                   Offline Classrooms in Person
                 </span>
               </h2>
-              <p className="text-xs sm:text-sm text-white/80">
-                Drop by Subhash Pally (1st Lane), Falakata to meet Siddhartha
-                Sir, see our learning environment, and choose the right batch
-                for your ward.
+              <p className="text-xs text-white/85 sm:text-sm">
+                Visit Subhash Pally (1st Lane), Falakata to meet Siddhartha Sir
+                and choose the right batch for your ward.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <div className="flex shrink-0 flex-col items-stretch gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/#admissions"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-gold px-6 text-sm font-bold text-slate-950 hover:bg-gold/90 transition-colors"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-gold px-5 text-sm font-bold text-slate-950 transition-colors hover:bg-gold/90"
               >
                 <span>Reserve Your Seat</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
               >
                 <span>Campus Map &amp; Contact</span>
               </Link>
@@ -394,55 +386,55 @@ export function GalleryPageClient() {
           if (!open) setActivePhotoIndex(null);
         }}
       >
-        <DialogContent className="sm:max-w-4xl rounded-xl p-0 overflow-hidden border border-slate-200 bg-white">
+        <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-0 sm:max-w-4xl">
           {activePhoto && activePhotoIndex !== null && (
             <>
-              <DialogHeader className="px-5 py-3.5 border-b border-slate-200 bg-surface-subtle text-left pr-12">
+              <DialogHeader className="shrink-0 border-b border-slate-200 bg-surface-subtle px-5 py-3.5 pr-12 text-left">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-semibold text-gold-deep bg-gold-soft px-2 py-0.5 rounded">
+                  <span className="rounded bg-gold-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-gold-deep">
                     {activePhotoIndex + 1} / {filteredPhotos.length}
                   </span>
                   <span className="text-[11px] font-semibold text-slate-500">
                     {activePhoto.dateLabel ?? activePhoto.category}
                   </span>
                 </div>
-                <DialogTitle className="font-heading text-lg font-semibold text-slate-950 normal-case tracking-normal mt-1">
+                <DialogTitle className="mt-1 font-heading text-base font-semibold normal-case tracking-normal text-slate-950 sm:text-lg">
                   {activePhoto.title}
                 </DialogTitle>
-                <DialogDescription className="text-xs text-slate-600 mt-0.5">
+                <DialogDescription className="mt-0.5 line-clamp-2 text-xs text-slate-600">
                   {activePhoto.caption}
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="bg-slate-950 flex items-center justify-center max-h-[66vh] overflow-hidden">
+              <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-slate-950 p-2 sm:p-4">
                 <img
                   src={activePhoto.src}
                   alt={activePhoto.title}
                   referrerPolicy="no-referrer"
-                  className="max-h-[66vh] w-full object-contain"
+                  className="max-h-[60vh] w-auto max-w-full rounded-lg object-contain"
                 />
               </div>
 
-              <div className="px-5 py-3 border-t border-slate-200 bg-white flex items-center justify-between gap-3">
-                <p className="hidden sm:block text-[11.5px] text-slate-500">
-                  Tip: Use Left / Right arrow keys to browse photos.
+              <div className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-200 bg-white px-5 py-3">
+                <p className="hidden text-[11.5px] text-slate-500 sm:block">
+                  Use Left / Right arrow keys to browse photos.
                 </p>
-                <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+                <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
                   <button
                     type="button"
                     onClick={() => stepPhoto(-1)}
-                    className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-700 hover:border-primary hover:text-primary transition-colors"
+                    className="inline-flex h-9 cursor-pointer items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-700 transition-colors hover:border-primary hover:text-primary"
                   >
-                    <ChevronLeft className="h-4 w-4" />
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     <span>Previous</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => stepPhoto(1)}
-                    className="inline-flex h-9 items-center justify-center gap-1 rounded-lg bg-primary px-3.5 text-xs font-semibold text-white hover:bg-navy-deep transition-colors"
+                    className="inline-flex h-9 cursor-pointer items-center justify-center gap-1 rounded-lg bg-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-navy-deep"
                   >
                     <span>Next Photo</span>
-                    <ChevronRight className="h-4 w-4" />
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -458,19 +450,19 @@ export function GalleryPageClient() {
           if (!open) setActiveVideoIndex(null);
         }}
       >
-        <DialogContent className="sm:max-w-2xl rounded-xl p-0 overflow-hidden border border-slate-200 bg-white">
+        <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-0 sm:max-w-2xl">
           {activeVideo && activeVideoIndex !== null && (
             <>
-              <DialogHeader className="px-5 py-3.5 border-b border-slate-200 bg-surface-subtle text-left pr-12">
-                <DialogTitle className="font-heading text-lg font-semibold text-slate-950 normal-case tracking-normal">
+              <DialogHeader className="shrink-0 border-b border-slate-200 bg-surface-subtle px-5 py-3.5 pr-12 text-left">
+                <DialogTitle className="font-heading text-base font-semibold normal-case tracking-normal text-slate-950 sm:text-lg">
                   {activeVideo.title}
                 </DialogTitle>
-                <DialogDescription className="text-xs text-slate-600 mt-0.5">
+                <DialogDescription className="mt-0.5 line-clamp-2 text-xs text-slate-600">
                   {activeVideo.caption}
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="bg-slate-950 flex items-center justify-center">
+              <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-slate-950">
                 <video
                   key={activeVideo.id}
                   src={activeVideo.src}
@@ -478,23 +470,27 @@ export function GalleryPageClient() {
                   controls
                   autoPlay
                   playsInline
-                  className="max-h-[65vh] w-full object-contain"
+                  className="max-h-[60vh] w-full object-contain"
                 />
               </div>
 
-              <div className="px-5 py-3 border-t border-slate-200 bg-white grid grid-cols-2 gap-2">
+              <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-slate-200 bg-white px-5 py-3">
                 {VIDEO_ITEMS.map((v, idx) => (
                   <button
                     key={v.id}
                     type="button"
                     onClick={() => setActiveVideoIndex(idx)}
-                    className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                    className={cn(
+                      "inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors",
                       idx === activeVideoIndex
                         ? "border-primary bg-primary text-white"
-                        : "border-slate-300 bg-white text-slate-700 hover:border-primary hover:text-primary"
-                    }`}
+                        : "border-slate-300 bg-white text-slate-700 hover:border-primary hover:text-primary",
+                    )}
                   >
-                    <Play className="h-3.5 w-3.5 fill-current shrink-0" />
+                    <Play
+                      className="h-3.5 w-3.5 shrink-0 fill-current"
+                      aria-hidden="true"
+                    />
                     <span className="truncate">Reel 0{idx + 1}</span>
                   </button>
                 ))}

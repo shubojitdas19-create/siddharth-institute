@@ -35,7 +35,7 @@ const METHOD_PILLARS: MethodStoryboardPillar[] = [
     title: "Complete LSRW Language Architecture",
     tagline:
       "Listening, Reading, Writing & Speaking trained together in one weekly loop.",
-    illustration: "/illustrations/pillar-lsrw.jpg",
+    illustration: "/illustrations/pillar-lsrw.webp",
     illustrationAlt:
       "Visual storyboard showing the four connected English skills: listening, reading, writing, and confident speaking",
     storyboardLabel: "4-Skill Loop",
@@ -48,7 +48,7 @@ const METHOD_PILLARS: MethodStoryboardPillar[] = [
     title: "Line-by-Line Personal Copy Review",
     tagline:
       "Every messy draft is guided face-to-face into crisp, high-scoring sentences.",
-    illustration: "/illustrations/pillar-copy.jpg",
+    illustration: "/illustrations/pillar-copy.webp",
     illustrationAlt:
       "Visual storyboard of a mentor guiding a student side-by-side as rough notebook lines transform into structured golden sentences",
     storyboardLabel: "Mentorship Desk",
@@ -61,7 +61,7 @@ const METHOD_PILLARS: MethodStoryboardPillar[] = [
     title: "Fearless Speaking & Activity Labs",
     tagline:
       "Interactive Role-Play, Story Telling, Speech Delivery & Word Building.",
-    illustration: "/illustrations/pillar-stage.jpg",
+    illustration: "/illustrations/pillar-stage.webp",
     illustrationAlt:
       "Visual storyboard of a poised young student speaking into a microphone on stage with radiating soundwaves and open book wings",
     storyboardLabel: "Speaking Stage",
@@ -74,7 +74,7 @@ const METHOD_PILLARS: MethodStoryboardPillar[] = [
     title: "Measurable Growth & Annual Awards",
     tagline:
       "Weekly evaluations, transparent parent meetings, and stage recognition.",
-    illustration: "/illustrations/pillar-progress.jpg",
+    illustration: "/illustrations/pillar-progress.webp",
     illustrationAlt:
       "Visual storyboard of a parent and educator tracking a student's ascending milestone curve rising toward a golden trophy",
     storyboardLabel: "Growth Curve",
@@ -326,6 +326,8 @@ export function AdvanceMethod() {
                     src={pillar.illustration}
                     alt={pillar.illustrationAlt}
                     referrerPolicy="no-referrer"
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    decoding="async"
                     className={cn(
                       "h-full w-full object-cover object-center",
                       isCurrent && "animate-image-reveal",
