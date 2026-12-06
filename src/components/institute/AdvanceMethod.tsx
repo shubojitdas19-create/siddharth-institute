@@ -270,170 +270,152 @@ export function AdvanceMethod() {
   return (
     <section
       id="methodology"
-      className="overflow-x-clip border-b border-slate-200 bg-white py-10 sm:py-12 lg:py-14"
+      className="overflow-x-clip border-b border-slate-200 bg-white py-8 sm:py-10 lg:py-12"
     >
       <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.13em] text-gold-deep">
-              <span className="h-[2px] w-5 rounded-full bg-gold" />
-              <span>Why Advance English Works</span>
-            </div>
-            <h2 className="mt-2 font-heading text-[1.65rem] font-semibold leading-[1.15] text-balance text-slate-950 sm:text-3xl lg:text-[2.35rem]">
-              How We Turn Hesitation Into{" "}
-              <span className="italic text-primary">Lasting Fluency</span>
-            </h2>
-          </div>
-
+        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.13em] text-gold-deep">
+          <span className="h-[2px] w-5 shrink-0 rounded-full bg-gold" />
+          <span>Why Advance English Works</span>
+        </div>
+        <div className="mt-2 flex items-start justify-between gap-3 sm:items-end">
+          <h2 className="max-w-2xl font-heading text-[1.5rem] font-semibold leading-[1.15] text-balance text-slate-950 sm:text-3xl lg:text-[2.25rem]">
+            How We Turn Hesitation Into{" "}
+            <span className="italic text-primary">Lasting Fluency</span>
+          </h2>
           <button
             type="button"
             onClick={() => setIsPaused((p) => !p)}
             aria-label={isPaused ? "Resume auto-play" : "Pause auto-play"}
-            className="inline-flex cursor-pointer items-center gap-2 self-start rounded-full border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-primary/40 hover:text-primary sm:self-auto"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 transition-colors hover:border-primary/40 hover:text-primary sm:h-10 sm:w-auto sm:px-4"
           >
             {isPaused ? (
-              <>
-                <Play className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                <span>Resume tour</span>
-              </>
+              <Play className="h-4 w-4 text-primary" aria-hidden="true" />
             ) : (
-              <>
-                <Pause className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                <span>Pause tour</span>
-              </>
+              <Pause className="h-4 w-4 text-primary" aria-hidden="true" />
             )}
+            <span className="hidden sm:inline">
+              {isPaused ? "Resume tour" : "Pause tour"}
+            </span>
           </button>
         </div>
 
         <div
-          className="mt-6 grid grid-cols-1 gap-6 sm:mt-8 lg:grid-cols-12 lg:items-start lg:gap-10"
+          className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm sm:mt-6 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <figure className="lg:sticky lg:top-24 lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface-subtle sm:aspect-[16/10] lg:aspect-[4/3]">
-              {METHOD_PILLARS.map((pillar, idx) => {
-                const isCurrent = idx === activeIndex;
-                return (
-                  <div
-                    key={pillar.id}
-                    aria-hidden={!isCurrent}
+          <figure className="relative aspect-[16/10] bg-surface-subtle lg:aspect-auto lg:min-h-[380px]">
+            {METHOD_PILLARS.map((pillar, idx) => {
+              const isCurrent = idx === activeIndex;
+              return (
+                <div
+                  key={pillar.id}
+                  aria-hidden={!isCurrent}
+                  className={cn(
+                    "absolute inset-0 transition-opacity duration-700 ease-out",
+                    isCurrent
+                      ? "z-10 opacity-100"
+                      : "pointer-events-none z-0 opacity-0",
+                  )}
+                >
+                  <img
+                    src={pillar.illustration}
+                    alt={pillar.illustrationAlt}
+                    referrerPolicy="no-referrer"
                     className={cn(
-                      "absolute inset-0 transition-opacity duration-700 ease-out",
-                      isCurrent
-                        ? "z-10 opacity-100"
-                        : "pointer-events-none z-0 opacity-0",
+                      "h-full w-full object-cover object-center",
+                      isCurrent && "animate-image-reveal",
                     )}
-                  >
-                    <img
-                      src={pillar.illustration}
-                      alt={pillar.illustrationAlt}
-                      referrerPolicy="no-referrer"
-                      className={cn(
-                        "h-full w-full object-cover object-center",
-                        isCurrent && "animate-image-reveal",
-                      )}
-                    />
-                  </div>
-                );
-              })}
-              <span className="absolute left-3 top-3 z-20 rounded-full bg-white/95 px-2.5 py-1 font-mono text-[11px] font-bold text-primary shadow-sm">
+                  />
+                </div>
+              );
+            })}
+            <figcaption className="absolute left-3 top-3 z-20 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-primary shadow-sm">
+              <span className="font-mono">
                 0{activeIndex + 1} / 0{METHOD_PILLARS.length}
               </span>
-            </div>
-            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-slate-600">
-              <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                <CheckCircle2
-                  className="h-4 w-4 shrink-0 text-primary"
-                  aria-hidden="true"
-                />
-                100% face-to-face offline mentorship
+              <span className="ml-2 hidden font-semibold text-slate-600 sm:inline">
+                {active.storyboardLabel}
               </span>
-              <span className="text-slate-500">{active.storyboardLabel}</span>
             </figcaption>
           </figure>
 
-          <ol className="border-t border-slate-200 lg:col-span-6">
-            {METHOD_PILLARS.map((pillar, idx) => {
-              const isActive = idx === activeIndex;
-              const panelId = `method-panel-${pillar.id}`;
-              return (
-                <li
-                  key={pillar.id}
-                  className="relative border-b border-slate-200"
-                >
-                  <h3>
-                    <button
-                      type="button"
-                      onClick={() => setActiveIndex(idx)}
-                      aria-expanded={isActive}
-                      aria-controls={panelId}
-                      className="flex w-full cursor-pointer items-center gap-3 py-4 text-left sm:gap-4 sm:py-5"
-                    >
-                      <span
-                        className={cn(
-                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold transition-colors",
-                          isActive
-                            ? "bg-primary text-white"
-                            : "bg-surface-subtle text-slate-500",
-                        )}
-                      >
-                        {pillar.step}
-                      </span>
-                      <span
-                        className={cn(
-                          "min-w-0 flex-1 font-heading text-base font-semibold leading-snug transition-colors sm:text-lg",
-                          isActive ? "text-slate-950" : "text-slate-600",
-                        )}
-                      >
-                        <span className="sm:hidden">{pillar.shortTitle}</span>
-                        <span className="hidden sm:inline">{pillar.title}</span>
-                      </span>
-                    </button>
-                  </h3>
-
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-label={pillar.title}
-                    aria-hidden={!isActive}
+          <div className="flex min-w-0 flex-col">
+            <div
+              role="tablist"
+              aria-label="Our teaching method"
+              className="grid grid-cols-4 gap-1 border-b border-slate-200 bg-surface-subtle p-1.5"
+            >
+              {METHOD_PILLARS.map((pillar, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={pillar.id}
+                    type="button"
+                    role="tab"
+                    id={`method-tab-${pillar.id}`}
+                    aria-selected={isActive}
+                    aria-controls="method-panel"
+                    aria-label={`Step ${pillar.step}: ${pillar.shortTitle}`}
+                    onClick={() => setActiveIndex(idx)}
                     className={cn(
-                      "grid transition-[grid-template-rows] duration-300 ease-out",
-                      isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                      "relative flex min-h-11 cursor-pointer flex-col items-center justify-center gap-0.5 overflow-hidden rounded-lg px-1 py-2 transition-colors",
+                      isActive
+                        ? "bg-white text-primary shadow-sm"
+                        : "text-slate-500 hover:bg-white/60 hover:text-slate-800",
                     )}
                   >
-                    <div className="overflow-hidden">
-                      <div className="space-y-4 pb-5 pl-11 sm:pl-12">
-                        <p className="text-sm font-medium leading-relaxed text-slate-800 sm:hidden">
-                          {pillar.title}
-                        </p>
-                        <p className="text-sm leading-relaxed text-slate-600">
-                          {pillar.tagline}
-                        </p>
-                        <PillarDetail type={pillar.visualType} />
-                      </div>
-                    </div>
-                  </div>
+                    <span className="font-mono text-sm font-bold">
+                      {pillar.step}
+                    </span>
+                    <span className="hidden text-xs font-semibold leading-tight sm:block">
+                      {pillar.shortTitle}
+                    </span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-[3px] bg-slate-200"
+                      >
+                        <span
+                          key={`${activeIndex}-${isPaused ? "paused" : "run"}`}
+                          className={cn(
+                            "block h-full bg-gold",
+                            isPaused ? "w-1/2" : "animate-hero-progress",
+                          )}
+                          style={{ animationDuration: `${CYCLE_MS}ms` }}
+                        />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
 
-                  {isActive && (
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-[-1px] h-[2px] overflow-hidden bg-slate-200"
-                    >
-                      <div
-                        key={`${activeIndex}-${isPaused ? "paused" : "run"}`}
-                        className={cn(
-                          "h-full bg-gold",
-                          isPaused ? "w-1/2" : "animate-hero-progress",
-                        )}
-                        style={{ animationDuration: `${CYCLE_MS}ms` }}
-                      />
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
+            <div
+              role="tabpanel"
+              id="method-panel"
+              aria-labelledby={`method-tab-${active.id}`}
+              className="flex-1 space-y-4 p-4 sm:p-5 lg:p-6"
+            >
+              <div>
+                <h3 className="font-heading text-lg font-semibold leading-snug text-slate-950 sm:text-xl">
+                  {active.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                  {active.tagline}
+                </p>
+              </div>
+              <PillarDetail type={active.visualType} />
+            </div>
+
+            <p className="flex items-center gap-2 border-t border-slate-200 px-4 py-3 text-xs font-medium text-slate-700 sm:px-5 lg:px-6">
+              <CheckCircle2
+                className="h-4 w-4 shrink-0 text-primary"
+                aria-hidden="true"
+              />
+              100% face-to-face offline mentorship
+            </p>
+          </div>
         </div>
       </div>
     </section>
