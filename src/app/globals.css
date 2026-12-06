@@ -306,10 +306,11 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: institute-marquee 40s linear infinite;
+  animation: institute-marquee 54s linear infinite;
 }
 
-.animate-marquee:hover {
+.animate-marquee:hover,
+.animate-marquee.is-paused {
   animation-play-state: paused;
 }
 

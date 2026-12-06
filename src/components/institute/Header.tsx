@@ -134,7 +134,7 @@ export function Header({ onOpenLogin }: HeaderProps) {
         {/* Zone 2: Clean Single-Line Navigation Links (Desktop) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden xl:flex items-center gap-4 2xl:gap-5 text-[12.5px] font-medium text-slate-700"
+          className="hidden lg:flex items-center gap-2 xl:gap-4 text-[11.5px] xl:text-[12.5px] font-medium text-slate-700"
         >
           {NAV_LINKS.map((item) => {
             const isActive = isCurrentNavItem(item.href, pathname);
@@ -160,14 +160,14 @@ export function Header({ onOpenLogin }: HeaderProps) {
         {/* Zone 3: Login Dropdown + Primary CTA (Desktop) & Mobile Controls */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {/* Desktop Role Login Dropdown */}
-          <div className="relative hidden xl:block" ref={dropdownRef}>
+          <div className="relative hidden lg:block" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setLoginMenuOpen((prev) => !prev)}
               aria-expanded={loginMenuOpen}
               aria-haspopup="menu"
               className={cn(
-                "inline-flex h-10 items-center gap-1.5 rounded-lg border px-3.5 text-[13.5px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
+                "inline-flex h-10 items-center gap-1.5 rounded-lg border px-3.5 text-[12px] xl:text-[13.5px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
                 loginMenuOpen
                   ? "border-primary bg-surface-mist text-primary"
                   : "border-slate-200 bg-white text-slate-800 hover:border-primary/35 hover:bg-surface-subtle hover:text-primary",
@@ -224,7 +224,7 @@ export function Header({ onOpenLogin }: HeaderProps) {
           {/* Primary CTA */}
           <Link
             href="/#admissions"
-            className="hidden xl:inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-[13px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(15,43,91,0.45)] hover:bg-navy-deep transition-all whitespace-nowrap shrink-0"
+            className="hidden lg:inline-flex h-10 items-center justify-center rounded-lg bg-primary px-3.5 xl:px-4 text-[12px] xl:text-[13px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(15,43,91,0.45)] hover:bg-navy-deep transition-all whitespace-nowrap shrink-0"
           >
             Apply / Enquire
           </Link>
@@ -236,7 +236,7 @@ export function Header({ onOpenLogin }: HeaderProps) {
                 type="button"
                 aria-label="Open navigation menu"
                 aria-expanded={mobileOpen}
-                className="inline-flex xl:hidden h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900 hover:bg-surface-subtle transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900 hover:bg-surface-subtle transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 <Menu className="h-5 w-5" />
               </button>
