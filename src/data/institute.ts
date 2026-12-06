@@ -81,7 +81,7 @@ export const INSTITUTE = {
     ],
   },
   announcements: [
-    "Offline Admissions Open for 2026–27 Academic Session — Subhash Pally, Falakata",
+    "Offline Admissions Open for 2027–28 Academic Session — Subhash Pally, Falakata",
     "Class 11 Semester-Wise English Batches (Semester 1 to Semester 4) Now Enrolling",
     "5-Level Spoken English Fluency Ladder — From Phonic Fun Family to Advanced Spoken",
     "Government MSME / Udyam Registered Institute (UDYAM-WB-01-0039403)",

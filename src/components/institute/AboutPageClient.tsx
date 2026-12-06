@@ -688,7 +688,7 @@ export function AboutPageClient() {
                 <h2 className="font-heading text-2xl sm:text-3xl lg:text-[2.2rem] font-semibold leading-tight text-white">
                   Meet Siddhartha Sir in Person for{" "}
                   <span className="italic text-gold">
-                    2026–27 Batch Counseling
+                    2027–28 Batch Counseling
                   </span>
                 </h2>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-white/85 pt-1">

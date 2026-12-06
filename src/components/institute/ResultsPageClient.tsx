@@ -507,7 +507,7 @@ export function ResultsPageClient() {
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold">
                 <Award className="h-4 w-4" />
-                <span>2026–27 Offline Admissions Open</span>
+                <span>2027–28 Offline Admissions Open</span>
               </div>
               <h2 className="font-heading text-2xl sm:text-3xl font-semibold leading-tight text-white">
                 Give Your Ward the{" "}

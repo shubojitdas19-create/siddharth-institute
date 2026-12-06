@@ -9,7 +9,6 @@ import {
   MessageSquare,
   Phone,
   Send,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import {
@@ -39,11 +38,17 @@ interface SubmittedInquiry {
   message: string;
 }
 
-const MOBILE_TRACK_LABELS: Record<TrackId, string> = {
-  academic: "Academic (1–12)",
-  spoken: "Spoken (5 Lvl)",
-  special: "Math & Sci",
+const SESSION_LABEL = "2027–28";
+
+const TRACK_LABELS: Record<TrackId, string> = {
+  academic: "Academic",
+  spoken: "Spoken English",
+  special: "Math & Science",
 };
+
+const FIELD_CLASS =
+  "h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 transition-colors placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 sm:text-sm";
+const LABEL_CLASS = "mb-1.5 block text-[13px] font-semibold text-slate-800";
 
 export function AdmissionsSection({
   track,
@@ -113,7 +118,7 @@ export function AdmissionsSection({
       setSubmittedState({
         key: formResetKey,
         inquiry: {
-          refCode: `SIE-2026-${randomNum}`,
+          refCode: `SIE-2728-${randomNum}`,
           studentName: trimmedName,
           guardianPhone: guardianPhone.trim(),
           trackLabel: matchedTrack.label,
@@ -140,124 +145,56 @@ export function AdmissionsSection({
       )}`
     : INSTITUTE.contact.whatsappUrl;
 
+  const visiting = INSTITUTE.contact.visitingHours[0];
+
   return (
     <section
       id="admissions"
-      className="bg-white section-padding overflow-x-clip"
+      className="overflow-x-clip bg-white py-8 sm:py-10 lg:py-12"
     >
       <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-11 items-start">
-          {/* LEFT COLUMN (5 cols): Offline Guide + Campus Contact Card */}
-          <div className="lg:col-span-5 space-y-6 sm:space-y-7">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.13em] text-gold-deep">
-                <span className="h-[2px] w-5 rounded-full bg-gold" />
-                <span>Offline Admissions · 2026–27</span>
-              </div>
-              <h2 className="font-heading text-2xl sm:text-3xl lg:text-[2.45rem] font-semibold leading-[1.12] text-slate-950">
-                Reserve Your Seat{" "}
-                <span className="italic text-primary">in Person</span>
-              </h2>
-              <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
-                All batches run strictly offline at Subhash Pally, Falakata—no
-                online fee required to book your counseling visit.
-              </p>
-            </div>
-
-            {/* Clean 3-Step Visual Enrollment Timeline */}
-            <ol className="space-y-3">
-              {INSTITUTE.enrollmentSteps.map((item) => (
-                <li
-                  key={item.step}
-                  className="flex items-start gap-3.5 rounded-xl border border-slate-200/90 bg-surface-subtle/75 p-4"
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary font-mono text-xs font-bold text-gold tabular-nums">
-                    {item.step}
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="font-sans text-sm sm:text-[15px] font-bold text-slate-950 leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="mt-0.5 text-xs sm:text-[13px] leading-relaxed text-slate-600">
-                      {item.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            {/* Crisp Campus Quick Contact Card */}
-            <div className="rounded-xl border border-slate-200 bg-surface-subtle p-5 space-y-4">
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/90">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-gold-deep">
-                    Subhash Pally Campus Desk
-                  </p>
-                  <p className="mt-0.5 font-heading text-lg font-semibold text-slate-950">
-                    {INSTITUTE.brandTitle}
-                  </p>
-                </div>
-                <span className="hidden sm:inline-flex items-center gap-1 rounded-md bg-white border border-slate-200 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-primary">
-                  <ShieldCheck className="h-3.5 w-3.5 text-gold-deep" />
-                  Udyam Reg.
-                </span>
-              </div>
-
-              <div className="space-y-2.5 text-xs sm:text-[13px] text-slate-600">
-                <p className="flex items-start gap-2.5">
-                  <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                  <span>{INSTITUTE.contact.fullAddress}</span>
-                </p>
-                <p className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-primary shrink-0" />
-                  <a
-                    href={`tel:${INSTITUTE.contact.phoneRaw}`}
-                    className="font-bold text-slate-900 hover:text-primary tabular-nums"
-                  >
-                    {INSTITUTE.contact.phoneDisplay}
-                  </a>
-                </p>
-                <p className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-primary shrink-0" />
-                  <a
-                    href={`mailto:${INSTITUTE.contact.email}`}
-                    className="break-all hover:text-primary"
-                  >
-                    {INSTITUTE.contact.email}
-                  </a>
-                </p>
-                <p className="flex items-start gap-2.5">
-                  <Clock className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                  <span>
-                    {INSTITUTE.contact.visitingHours[0].days}:{" "}
-                    {INSTITUTE.contact.visitingHours[0].hours}
-                  </span>
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5 pt-1">
-                <a
-                  href={`tel:${INSTITUTE.contact.phoneRaw}`}
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-white hover:bg-navy-deep transition-colors whitespace-nowrap"
-                >
-                  <Phone className="h-3.5 w-3.5" />
-                  <span>Call Campus</span>
-                </a>
-                <a
-                  href={INSTITUTE.contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 hover:border-primary hover:text-primary transition-colors whitespace-nowrap"
-                >
-                  <MessageSquare className="h-3.5 w-3.5 text-primary" />
-                  <span>WhatsApp Desk</span>
-                </a>
-              </div>
-            </div>
+        {/* Highlighted session banner */}
+        <div className="relative overflow-hidden rounded-2xl bg-primary px-4 py-5 text-white shadow-editorial sm:px-7 sm:py-6 lg:flex lg:items-center lg:justify-between lg:gap-8">
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-gold">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
+              </span>
+              {SESSION_LABEL} Academic Session
+            </span>
+            <h2 className="mt-3 font-heading text-[1.65rem] font-semibold leading-[1.1] text-balance text-white sm:text-3xl lg:text-4xl">
+              Admissions Are{" "}
+              <span className="italic text-gold">Now Open</span>
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/80">
+              Offline batches at Subhash Pally, Falakata. Book a counselling
+              visit below&mdash;no online fee required.
+            </p>
           </div>
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:max-w-sm lg:mt-0 lg:flex lg:max-w-none lg:shrink-0">
+            <a
+              href={`tel:${INSTITUTE.contact.phoneRaw}`}
+              className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white px-3 text-sm font-semibold text-primary transition-colors hover:bg-gold-soft sm:px-4"
+            >
+              <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Call Now</span>
+            </a>
+            <a
+              href={INSTITUTE.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/30 px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:px-4"
+            >
+              <MessageSquare className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
 
-          {/* RIGHT COLUMN (7 cols): Elevated Interactive Admission Inquiry Form */}
-          <div className="lg:col-span-7">
+        <div className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-6">
+          {/* Form (first on mobile) */}
+          <div className="order-1 lg:order-2 lg:col-span-7">
             <div
               className={cn(
                 "overflow-hidden rounded-2xl border bg-white shadow-editorial transition-all duration-300",
@@ -266,111 +203,82 @@ export function AdmissionsSection({
                   : "border-slate-200",
               )}
             >
-              {/* Navy Architectural Form Header Bar */}
-              <div className="bg-primary px-5 sm:px-7 py-4 sm:py-5 text-white flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 className="font-heading text-xl sm:text-2xl font-semibold text-white leading-tight">
-                    Offline Admission &amp; Demo Inquiry
-                  </h3>
-                  <p className="mt-0.5 text-xs text-white/80">
-                    Select exact class, Class 5 medium, Class 11 semester, or
-                    Spoken level
-                  </p>
-                </div>
-                <span className="hidden sm:inline-block rounded-md bg-white/10 border border-white/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-gold">
-                  {INSTITUTE.udyamNumber}
+              <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-surface-subtle px-4 py-3.5 sm:px-6">
+                <h3 className="font-heading text-lg font-semibold leading-tight text-slate-950 sm:text-xl">
+                  Request a Seat or Demo
+                </h3>
+                <span className="shrink-0 rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-primary">
+                  {SESSION_LABEL}
                 </span>
               </div>
 
-              <div className="p-5 sm:p-7">
+              <div className="p-4 sm:p-6">
                 {submitted ? (
-                  <div className="space-y-6 py-2 animate-panel-enter">
+                  <div className="animate-panel-enter space-y-5">
                     <div className="flex items-start gap-3.5">
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-mist text-primary">
-                        <CheckCircle2 className="h-6 w-6" />
+                        <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                       </span>
-                      <div className="space-y-1 min-w-0">
-                        <p className="text-xs font-mono font-bold text-gold-deep tabular-nums">
+                      <div className="min-w-0 space-y-1">
+                        <p className="font-mono text-xs font-bold tabular-nums text-gold-deep">
                           Reference ID: {submitted.refCode}
                         </p>
-                        <h4 className="font-heading text-2xl font-semibold text-slate-950">
+                        <h4 className="font-heading text-xl font-semibold text-slate-950 sm:text-2xl">
                           Seat Inquiry Recorded
                         </h4>
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <p className="text-sm leading-relaxed text-slate-600">
                           Thank you,{" "}
                           <span className="font-bold text-slate-950">
                             {submitted.studentName}
                           </span>
-                          . Your offline batch request is ready for Siddhartha
-                          Sir&apos;s campus desk.
+                          . Your request is ready for Siddhartha Sir&apos;s
+                          campus desk.
                         </p>
                       </div>
                     </div>
 
-                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-slate-200 bg-surface-subtle p-4 sm:p-5 text-sm">
-                      <div>
-                        <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                          Programme Track
-                        </dt>
-                        <dd className="mt-0.5 font-bold text-slate-950">
-                          {submitted.trackLabel}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                          Exact Batch / Level
-                        </dt>
-                        <dd className="mt-0.5 font-bold text-primary">
-                          {submitted.batchLabel}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                          Guardian Phone
-                        </dt>
-                        <dd className="mt-0.5 font-bold text-slate-950 tabular-nums">
-                          {submitted.guardianPhone}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                          Current School
-                        </dt>
-                        <dd className="mt-0.5 font-bold text-slate-950">
-                          {submitted.currentSchool}
-                        </dd>
-                      </div>
+                    <dl className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-surface-subtle p-4 text-sm sm:grid-cols-2">
+                      {[
+                        ["Programme", submitted.trackLabel],
+                        ["Batch / Level", submitted.batchLabel],
+                        ["Guardian Phone", submitted.guardianPhone],
+                        ["Current School", submitted.currentSchool],
+                      ].map(([term, value]) => (
+                        <div key={term} className="min-w-0">
+                          <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                            {term}
+                          </dt>
+                          <dd className="mt-0.5 break-words font-bold text-slate-950">
+                            {value}
+                          </dd>
+                        </div>
+                      ))}
                     </dl>
 
-                    <div className="flex flex-col sm:flex-row gap-3">
+                    <div className="flex flex-col gap-3 sm:flex-row">
                       <a
                         href={whatsappPrefillUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(15,43,91,0.5)] hover:bg-navy-deep transition-all"
+                        className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-deep"
                       >
-                        <MessageSquare className="h-4 w-4 text-gold" />
+                        <MessageSquare className="h-4 w-4 text-gold" aria-hidden="true" />
                         <span>Send Summary on WhatsApp</span>
                       </a>
                       <button
                         type="button"
                         onClick={handleResetForm}
-                        className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 hover:border-primary hover:text-primary transition-colors cursor-pointer"
+                        className="inline-flex h-11 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 transition-colors hover:border-primary hover:text-primary"
                       >
                         Submit Another
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <form
-                    onSubmit={handleSubmit}
-                    className="space-y-5"
-                    noValidate
-                  >
-                    {/* Synced Pre-Selection Confirmation Banner */}
+                  <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                     {syncedLabel && (
-                      <div className="flex items-center gap-2.5 rounded-lg border border-gold/55 bg-gold-soft/75 px-3.5 py-2.5 text-xs sm:text-[13px] text-slate-900 font-medium animate-panel-enter">
-                        <Sparkles className="h-4 w-4 text-gold-deep shrink-0" />
+                      <div className="animate-panel-enter flex items-center gap-2.5 rounded-lg border border-gold/55 bg-gold-soft/75 px-3.5 py-2.5 text-[13px] font-medium text-slate-900">
+                        <Sparkles className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
                         <span>
                           Pre-selected from Courses:{" "}
                           <strong className="text-primary">{syncedLabel}</strong>
@@ -378,11 +286,8 @@ export function AdmissionsSection({
                       </div>
                     )}
 
-                    {/* Step 1: Track Category Selector */}
-                    <div className="space-y-2">
-                      <label className="block text-xs font-bold text-slate-800">
-                        1. Choose Programme Category
-                      </label>
+                    <fieldset>
+                      <legend className={LABEL_CLASS}>Programme</legend>
                       <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                         {COURSE_TRACKS.map((t) => {
                           const active = track === t.id;
@@ -390,39 +295,31 @@ export function AdmissionsSection({
                             <button
                               key={t.id}
                               type="button"
+                              aria-pressed={active}
                               onClick={() => handleTrackChange(t.id)}
                               className={cn(
-                                "min-h-[42px] rounded-lg border px-2 sm:px-3 py-2 text-[11.5px] sm:text-xs font-bold transition-all cursor-pointer text-center min-w-0",
+                                "flex min-h-11 min-w-0 cursor-pointer items-center justify-center rounded-lg border px-1.5 py-2 text-center text-xs font-semibold leading-tight transition-colors sm:px-3",
                                 active
-                                  ? "border-primary bg-primary text-white shadow-xs"
+                                  ? "border-primary bg-primary text-white"
                                   : "border-slate-200 bg-surface-subtle text-slate-700 hover:border-primary/40 hover:bg-white hover:text-primary",
                               )}
                             >
-                              <span className="hidden sm:inline">
-                                {t.shortLabel}
-                              </span>
-                              <span className="sm:hidden truncate block">
-                                {MOBILE_TRACK_LABELS[t.id]}
-                              </span>
+                              {TRACK_LABELS[t.id]}
                             </button>
                           );
                         })}
                       </div>
-                    </div>
+                    </fieldset>
 
-                    {/* Step 2: Exact Batch / Class 5 Medium / Class 11 Semester Select */}
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor="admission-batch-select"
-                        className="block text-xs font-bold text-slate-800"
-                      >
-                        2. Exact Batch / Medium / Semester
+                    <div>
+                      <label htmlFor="admission-batch-select" className={LABEL_CLASS}>
+                        Class / Batch
                       </label>
                       <select
                         id="admission-batch-select"
                         value={batchId}
                         onChange={(e) => onBatchChange(e.target.value)}
-                        className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all"
+                        className={cn(FIELD_CLASS, "font-medium")}
                       >
                         {groupedOptions.map(([groupName, items]) => (
                           <optgroup key={groupName} label={groupName}>
@@ -436,85 +333,69 @@ export function AdmissionsSection({
                       </select>
                     </div>
 
-                    {/* Step 3: Student & Guardian Details */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1.5">
-                        <label
-                          htmlFor="admission-student-name"
-                          className="block text-xs font-bold text-slate-800"
-                        >
-                          Student Full Name{" "}
-                          <span className="text-burgundy">*</span>
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="admission-student-name" className={LABEL_CLASS}>
+                          Student name <span className="text-burgundy">*</span>
                         </label>
                         <input
                           id="admission-student-name"
                           type="text"
                           required
+                          autoComplete="name"
                           value={studentName}
                           onChange={(e) => setStudentName(e.target.value)}
                           placeholder="e.g., Aarav Roy"
-                          className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all"
+                          className={FIELD_CLASS}
                         />
                       </div>
-
-                      <div className="space-y-1.5">
-                        <label
-                          htmlFor="admission-phone"
-                          className="block text-xs font-bold text-slate-800"
-                        >
-                          Guardian / WhatsApp Phone{" "}
-                          <span className="text-burgundy">*</span>
+                      <div>
+                        <label htmlFor="admission-phone" className={LABEL_CLASS}>
+                          Guardian phone <span className="text-burgundy">*</span>
                         </label>
                         <input
                           id="admission-phone"
                           type="tel"
+                          inputMode="tel"
                           required
+                          autoComplete="tel"
                           value={guardianPhone}
                           onChange={(e) => setGuardianPhone(e.target.value)}
-                          placeholder="e.g., +91 98320 XXXXX"
-                          className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all"
+                          placeholder="10-digit mobile number"
+                          className={FIELD_CLASS}
                         />
                       </div>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor="admission-school"
-                        className="block text-xs font-bold text-slate-800"
-                      >
-                        Current School &amp; Medium{" "}
-                        <span className="font-normal text-slate-400">
-                          (Optional)
-                        </span>
-                      </label>
-                      <input
-                        id="admission-school"
-                        type="text"
-                        value={currentSchool}
-                        onChange={(e) => setCurrentSchool(e.target.value)}
-                        placeholder="e.g., Falakata High School (Bengali Medium) or CBSE English Medium"
-                        className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor="admission-message"
-                        className="block text-xs font-bold text-slate-800"
-                      >
-                        Preferred Timing or Note{" "}
-                        <span className="font-normal text-slate-400">
-                          (Optional)
-                        </span>
-                      </label>
-                      <textarea
-                        id="admission-message"
-                        rows={3}
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Share preferred morning/afternoon timing or any academic question..."
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all resize-y"
-                      />
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="admission-school" className={LABEL_CLASS}>
+                          School &amp; medium{" "}
+                          <span className="font-normal text-slate-500">(optional)</span>
+                        </label>
+                        <input
+                          id="admission-school"
+                          type="text"
+                          value={currentSchool}
+                          onChange={(e) => setCurrentSchool(e.target.value)}
+                          placeholder="e.g., Falakata High School"
+                          className={FIELD_CLASS}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="admission-message" className={LABEL_CLASS}>
+                          Preferred timing{" "}
+                          <span className="font-normal text-slate-500">(optional)</span>
+                        </label>
+                        <input
+                          id="admission-message"
+                          type="text"
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
+                          placeholder="e.g., Morning batch"
+                          className={FIELD_CLASS}
+                        />
+                      </div>
                     </div>
 
                     {error && (
@@ -526,22 +407,18 @@ export function AdmissionsSection({
                       </div>
                     )}
 
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 pt-2 border-t border-slate-100">
-                      <p className="text-xs text-slate-500">
-                        No online payment. Final admission takes place in person
-                        at Subhash Pally, Falakata.
+                    <div className="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="text-xs leading-relaxed text-slate-500">
+                        No online payment. Final admission is completed in person
+                        at the campus.
                       </p>
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-7 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(15,43,91,0.55)] hover:bg-navy-deep transition-all disabled:opacity-65 whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-7 text-sm font-semibold text-white transition-colors hover:bg-navy-deep disabled:opacity-65 sm:w-auto"
                       >
-                        <Send className="h-4 w-4 text-gold" />
-                        <span>
-                          {submitting
-                            ? "Recording Inquiry..."
-                            : "Request Seat / Demo"}
-                        </span>
+                        <Send className="h-4 w-4 text-gold" aria-hidden="true" />
+                        <span>{submitting ? "Recording..." : "Request Seat / Demo"}</span>
                       </button>
                     </div>
                   </form>
@@ -549,6 +426,68 @@ export function AdmissionsSection({
               </div>
             </div>
           </div>
+
+          {/* Process + campus details */}
+          <aside className="order-2 rounded-2xl border border-slate-200 bg-surface-subtle p-4 sm:p-5 lg:order-1 lg:col-span-5">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.13em] text-gold-deep">
+              How enrollment works
+            </h3>
+            <ol className="mt-3 space-y-3">
+              {INSTITUTE.enrollmentSteps.map((item, idx) => (
+                <li
+                  key={item.step}
+                  className={cn(
+                    "relative flex items-start gap-3",
+                    idx < INSTITUTE.enrollmentSteps.length - 1 &&
+                      "before:absolute before:bottom-[-0.75rem] before:left-[0.9rem] before:top-8 before:w-px before:bg-slate-300",
+                  )}
+                >
+                  <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-[11px] font-bold tabular-nums text-gold">
+                    {item.step}
+                  </span>
+                  <div className="min-w-0 pt-0.5">
+                    <h4 className="text-sm font-bold leading-snug text-slate-950">
+                      {item.title}
+                    </h4>
+                    <p className="mt-0.5 hidden text-[13px] leading-relaxed text-slate-600 sm:block">
+                      {item.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-4 space-y-2.5 border-t border-slate-200 pt-4 text-[13px] text-slate-600">
+              <p className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <span>{INSTITUTE.contact.fullAddress}</span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <a
+                  href={`tel:${INSTITUTE.contact.phoneRaw}`}
+                  className="font-bold tabular-nums text-slate-900 hover:text-primary"
+                >
+                  {INSTITUTE.contact.phoneDisplay}
+                </a>
+              </p>
+              <p className="flex items-start gap-2.5">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <span>
+                  {visiting.days}: {visiting.hours}
+                </span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <a
+                  href={`mailto:${INSTITUTE.contact.email}`}
+                  className="break-all hover:text-primary"
+                >
+                  {INSTITUTE.contact.email}
+                </a>
+              </p>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
