@@ -55,6 +55,8 @@ export const INSTITUTE = {
   establishedDate: "15 August 2015",
   teachingMode: "Offline Classroom Coaching",
   udyamNumber: "UDYAM-WB-01-0039403",
+  isoStandard: "ISO 9001:2026",
+  isoNumber: "180406202708ETS",
   nicClassification: "85491 — Academic Tutoring Services",
   googleRating: "5.0",
   googleReviewCount: "20+ Verified Reviews",
@@ -84,6 +86,7 @@ export const INSTITUTE = {
   },
   announcements: [
     "Offline Admissions Open for 2027–28 Academic Session — Subhash Pally, Falakata",
+    "ISO 9001:2026 Certified Institute (Quality Management System · Cert. 180406202708ETS)",
     "Class 11 Semester-Wise English Batches (Semester 1 to Semester 4) Now Enrolling",
     "5-Level Spoken English Fluency Ladder — From Phonic Fun Family to Advanced Spoken",
     "Government MSME / Udyam Registered Institute (UDYAM-WB-01-0039403)",
@@ -113,9 +116,9 @@ export const INSTITUTE = {
       context: "Consistently top-rated across 20+ verified community reviews",
     },
     {
-      value: "9",
+      value: "10",
       label: "Official Certifications",
-      context: "Udyam MSME registration & CIET-NCERT / Google for Education credentials",
+      context: "ISO 9001:2026, Udyam MSME & CIET-NCERT / Google for Education credentials",
     },
   ] satisfies InstituteStat[],
   advancePillars: [

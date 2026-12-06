@@ -44,6 +44,24 @@ export interface AwardHighlight {
 
 export const CERTIFICATES: CertificateRecord[] = [
   {
+    id: "iso-9001-2026-registration",
+    title: "ISO 9001:2026 — Quality Management System Registration",
+    shortTitle: "ISO 9001:2026 Certified",
+    issuer: "ETS Certification (www.etscert.in)",
+    date: "Issued 02 Dec 2026 · Valid till 01 Dec 2029",
+    category: "Institutional Registration",
+    credentialCode: "180406202708ETS",
+    durationOrScore: "English Coaching & Educational Services",
+    recipient: "Siddhartha Institute for English (Advance English)",
+    summary:
+      "Independently assessed and certified compliant with ISO 9001:2026 Quality Management System standards for English Coaching and Educational Services in Subhash Pally, Falakata.",
+    pdfUrl: assetUrl("/Achievements/ISO-9001-2026-Certificate.pdf"),
+    previewImageUrl: assetUrl("/Achievements/previews/iso-9001-2026.jpg"),
+    orientation: "portrait",
+    filename: "ISO-9001-2026-Certificate.pdf",
+    featured: true,
+  },
+  {
     id: "udyam-msme-registration",
     title: "Government of India — Udyam MSME Registration Certificate",
     shortTitle: "Govt. Udyam MSME Registration",

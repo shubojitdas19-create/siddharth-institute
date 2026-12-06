@@ -145,6 +145,16 @@ export function Hero() {
               <span aria-hidden="true" className="text-slate-300">
                 ·
               </span>
+              <span className="inline-flex items-center gap-1 font-semibold text-primary">
+                <ShieldCheck
+                  className="size-3.5 text-gold-deep"
+                  aria-hidden="true"
+                />
+                <span>{INSTITUTE.isoStandard} Certified</span>
+              </span>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
               <p className="inline-flex items-center gap-1 font-semibold text-primary">
                 <Star
                   className="size-3.5 fill-gold text-gold"
@@ -199,7 +209,7 @@ export function Hero() {
                     className="size-3.5 text-gold"
                     aria-hidden="true"
                   />
-                  <span>Udyam Registered</span>
+                  <span>{INSTITUTE.isoStandard} · Udyam</span>
                 </span>
               </div>
 

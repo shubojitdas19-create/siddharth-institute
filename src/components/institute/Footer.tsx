@@ -104,19 +104,21 @@ export function Footer({ onOpenLogin }: FooterProps) {
               {INSTITUTE.establishedYear}.
             </p>
 
-            <div className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5">
-              <ShieldCheck
-                className="h-4.5 w-4.5 shrink-0 text-gold"
-                aria-hidden="true"
-              />
-              <p className="text-xs leading-snug">
-                <span className="block font-semibold text-white">
-                  Udyam Registered (MSME, Govt. of India)
-                </span>
-                <span className="font-mono text-[11px] text-primary-foreground/75">
-                  {INSTITUTE.udyamNumber}
-                </span>
-              </p>
+            <div className="flex flex-col gap-2">
+              <div className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5">
+                <ShieldCheck
+                  className="h-4.5 w-4.5 shrink-0 text-gold"
+                  aria-hidden="true"
+                />
+                <p className="text-xs leading-snug">
+                  <span className="block font-semibold text-white">
+                    {INSTITUTE.isoStandard} Certified · Udyam Registered
+                  </span>
+                  <span className="font-mono text-[11px] text-primary-foreground/75">
+                    ISO: {INSTITUTE.isoNumber} · {INSTITUTE.udyamNumber}
+                  </span>
+                </p>
+              </div>
             </div>
 
             {/* Social Media Links */}

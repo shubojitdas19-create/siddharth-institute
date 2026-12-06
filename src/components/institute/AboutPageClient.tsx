@@ -241,13 +241,13 @@ export function AboutPageClient() {
                 <div className="rounded-xl border border-slate-200 bg-surface-subtle/60 p-4">
                   <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
                     <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-                    <span>Govt. MSME / Udyam</span>
+                    <span>ISO &amp; Govt. Registrations</span>
                   </div>
-                  <p className="font-mono text-sm font-bold text-primary">
-                    {INSTITUTE.udyamNumber}
+                  <p className="font-mono text-xs font-bold text-primary">
+                    {INSTITUTE.isoStandard} · {INSTITUTE.isoNumber}
                   </p>
-                  <p className="mt-1 text-xs text-slate-600">
-                    {INSTITUTE.nicClassification}
+                  <p className="mt-1 font-mono text-xs font-semibold text-slate-700">
+                    MSME: {INSTITUTE.udyamNumber}
                   </p>
                 </div>
               </div>
@@ -335,9 +335,9 @@ export function AboutPageClient() {
                 </span>
               </h2>
               <p className="max-w-2xl text-sm text-slate-600">
-                Inspect our Government MSME Udyam registration and all 8
-                national certifications earned by Siddhartha Bhuimali under
-                CIET-NCERT, Google for Education, and DIKSHA.
+                Inspect our ISO 9001:2026 Quality Management System certificate,
+                Government MSME Udyam registration, and all 8 national
+                certifications earned by Siddhartha Bhuimali.
               </p>
             </div>
 

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: `%s | ${INSTITUTE.brandTitle}`,
   },
   description:
-    "Premier offline English coaching institute in Subhash Pally, Falakata, Alipurduar led by Siddhartha Bhuimali. Academic Batches (Classes 1–12), 5-Level Spoken English Ladder, and Special Mathematics & Science batches. Govt. MSME / Udyam Registered.",
+    "ISO 9001:2026 Certified & Govt. MSME / Udyam Registered offline English coaching institute in Subhash Pally, Falakata, Alipurduar led by Siddhartha Bhuimali. Classes 1–12 Academic Batches, 5-Level Spoken English Ladder, and Special Math & Science batches.",
   keywords: [
     "Siddhartha Institute for English",
     "Advance English Falakata",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     url: "/",
     title: `${INSTITUTE.brandTitle} (${INSTITUTE.brandSubtitle}) — Learn English with Confidence`,
     description:
-      "Your Total English Solution in Falakata, Alipurduar. Classes 1–12 Academic English, 5-Level Spoken English Fluency Ladder, and Special Math & Science Batches. Udyam Registered.",
+      "Your Total English Solution in Falakata, Alipurduar. ISO 9001:2026 Certified & Udyam Registered. Classes 1–12 Academic English, 5-Level Spoken English Ladder, and Special Math & Science Batches.",
     type: "website",
     locale: "en_IN",
     siteName: INSTITUTE.fullName,
