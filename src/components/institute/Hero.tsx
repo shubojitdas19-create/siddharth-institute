@@ -51,66 +51,46 @@ export function Hero() {
 
   return (
     <section className="overflow-hidden border-b border-slate-200 bg-hero-canvas">
-      <div className="site-container section-padding-hero">
-        <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 xl:gap-16">
-          <div className="flex flex-col items-start gap-5 sm:gap-6">
-            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep sm:text-[13px]">
-              <span>Offline English Coaching</span>
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span>Falakata, Alipurduar</span>
+      <div className="site-container py-6 sm:section-padding-hero">
+        <div className="grid items-center gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 xl:gap-16">
+          <div className="flex flex-col items-start gap-4 sm:gap-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-deep sm:text-[13px]">
+              Offline English · Falakata
             </p>
 
-            <div className="flex flex-col gap-4">
-              <h1 className="max-w-[12ch] font-editorial text-[2.65rem] font-semibold leading-[1.04] tracking-[-0.035em] text-slate-950 text-balance sm:text-5xl xl:text-[3.75rem]">
+            <div className="flex flex-col gap-3 sm:gap-4">
+              <h1 className="max-w-none font-editorial text-[2rem] font-semibold leading-[1.06] tracking-[-0.035em] text-slate-950 text-balance min-[360px]:text-[2.45rem] sm:text-5xl xl:text-[3.75rem]">
                 Learn English with confidence.
               </h1>
               <p className="max-w-xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
-                Face-to-face coaching for Classes 1–12 and Spoken English, led
-                by <span className="font-semibold text-slate-900">Siddhartha Bhuimali</span>.
+                Academic English for Classes 1–12, plus five Spoken English levels led by <span className="font-semibold text-slate-900">Siddhartha Bhuimali</span>.
               </p>
             </div>
 
-            <div className="grid w-full max-w-[35rem] grid-cols-2 gap-3">
+            <div className="grid w-full max-w-[35rem] grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:gap-3">
               <a
                 href="#courses"
-                className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-3 text-xs font-semibold text-primary-foreground shadow-[0_8px_22px_-8px_rgba(15,43,91,0.45)] transition-all hover:-translate-y-0.5 hover:bg-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-5 sm:text-sm"
+                className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[0_8px_22px_-8px_rgba(15,43,91,0.45)] transition-all hover:-translate-y-0.5 hover:bg-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-5"
               >
                 Explore batches
                 <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
               </a>
               <a
                 href="#admissions"
-                className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-5 sm:text-sm"
+                className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-5"
               >
-                Ask about admission
+                Admission enquiry
               </a>
             </div>
 
-            <div className="grid w-full max-w-[35rem] grid-cols-3 gap-3 border-t border-slate-200 pt-4 sm:gap-5 sm:pt-5">
-              <div>
-                <p className="font-editorial text-xl font-bold leading-none text-primary sm:text-2xl">
-                  {DIRECTOR_PROFILE.experienceYears}+
-                </p>
-                <p className="mt-1.5 text-[11px] leading-snug text-slate-600 sm:text-xs">
-                  Years teaching
-                </p>
-              </div>
-              <div className="border-l border-slate-200 pl-3 sm:pl-5">
-                <p className="font-editorial text-xl font-bold leading-none text-primary sm:text-2xl">
-                  Classes 1–12
-                </p>
-                <p className="mt-1.5 text-[11px] leading-snug text-slate-600 sm:text-xs">
-                  Academic English
-                </p>
-              </div>
-              <div className="border-l border-slate-200 pl-3 sm:pl-5">
-                <p className="font-editorial text-xl font-bold leading-none text-primary sm:text-2xl">
-                  5 levels
-                </p>
-                <p className="mt-1.5 text-[11px] leading-snug text-slate-600 sm:text-xs">
-                  Spoken English
-                </p>
-              </div>
+            <div className="flex w-full max-w-[35rem] flex-wrap items-center gap-x-3 gap-y-2 border-t border-slate-200 pt-4 text-sm leading-relaxed sm:gap-x-5 sm:pt-5">
+              <p>
+                <span className="font-semibold text-primary">{DIRECTOR_PROFILE.experienceYears}+</span> years teaching
+              </p>
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <p className="font-semibold text-primary">Classes 1–12</p>
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <p className="font-semibold text-primary">5 Spoken English levels</p>
             </div>
           </div>
 

@@ -241,7 +241,7 @@ export function Header({ onOpenLogin }: HeaderProps) {
 
             <SheetContent
               side="right"
-              className="w-[88vw] max-w-[370px] bg-white p-0 flex flex-col border-l border-slate-200"
+              className="!w-[92vw] max-w-[380px] bg-white p-0 flex flex-col border-l border-slate-200"
             >
               {/* Brand Header */}
               <SheetHeader className="border-b border-slate-200 bg-surface-subtle px-5 py-4 text-left">
@@ -253,8 +253,8 @@ export function Header({ onOpenLogin }: HeaderProps) {
                     className="h-10 w-10 shrink-0 object-contain"
                   />
                   <div className="min-w-0">
-                    <SheetTitle className="font-heading text-[16px] font-bold normal-case tracking-normal text-slate-900 truncate">
-                      {INSTITUTE.brandTitle}
+                    <SheetTitle className="font-heading text-sm font-bold normal-case tracking-normal text-slate-900 truncate">
+                      Siddhartha Institute
                     </SheetTitle>
                     <SheetDescription className="text-xs text-gold-deep font-semibold">
                       Advance English · Falakata
@@ -263,7 +263,7 @@ export function Header({ onOpenLogin }: HeaderProps) {
                 </div>
               </SheetHeader>
 
-              <div className="flex-1 overflow-y-auto px-5 py-5 space-y-6">
+              <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-3">
                 {/* Primary Nav Links */}
                 <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-slate-100">
                   {NAV_LINKS.map((item) => {
@@ -275,7 +275,7 @@ export function Header({ onOpenLogin }: HeaderProps) {
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
-                          "flex min-h-[48px] items-center justify-between px-1 text-[15px] font-medium transition-colors",
+                          "flex min-h-11 items-center justify-between px-1 text-[15px] font-medium transition-colors",
                           isActive
                             ? "text-primary font-semibold"
                             : "text-slate-800 hover:text-primary",
@@ -288,17 +288,8 @@ export function Header({ onOpenLogin }: HeaderProps) {
                   })}
                 </nav>
 
-                {/* Mobile Primary CTA */}
-                <Link
-                  href="/#admissions"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex h-12 w-full items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-white shadow-[0_6px_18px_-6px_rgba(15,43,91,0.5)] hover:bg-navy-deep transition-colors"
-                >
-                  Apply / Enquire for Offline Batch
-                </Link>
-
                 {/* Role-Based Portal Login (Compact 3-column mobile cards) */}
-                <div className="border-t border-slate-200 pt-5 space-y-3">
+                <div className="flex flex-col gap-3 border-t border-slate-200 pt-4">
                   <p className="text-xs font-semibold text-slate-500">
                     Institute Portal Login
                   </p>
@@ -324,7 +315,14 @@ export function Header({ onOpenLogin }: HeaderProps) {
               </div>
 
               {/* Drawer Footer Quick Actions */}
-              <div className="border-t border-slate-200 bg-surface-subtle px-5 py-4 space-y-3">
+              <div className="flex flex-col gap-2 border-t border-slate-200 bg-surface-subtle px-4 py-3">
+                <Link
+                  href="/#admissions"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-white shadow-[0_6px_18px_-6px_rgba(15,43,91,0.5)] transition-colors hover:bg-navy-deep"
+                >
+                  Admission enquiry
+                </Link>
                 <div className="grid grid-cols-2 gap-2.5">
                   <a
                     href={`tel:${INSTITUTE.contact.phoneRaw}`}
@@ -343,9 +341,6 @@ export function Header({ onOpenLogin }: HeaderProps) {
                     <span>WhatsApp</span>
                   </a>
                 </div>
-                <p className="text-[11px] text-slate-500 text-center">
-                  {INSTITUTE.contact.shortAddress}
-                </p>
               </div>
             </SheetContent>
           </Sheet>
