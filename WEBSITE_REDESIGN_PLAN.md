@@ -153,3 +153,26 @@ Transform the existing site into a cohesive, premium, trustworthy educational br
 
 ## Recommended execution order
 Implement Steps 1–10 in order. Establish the design system and hero before broad page cleanup so later sections inherit the same standards. Validate the shared components and homepage first, then complete interior pages and perform a final site-wide responsive/interaction review.
+
+## Step 1 — Baseline audit completed
+**Reviewed routes:** `/`, `/about`, `/results`, `/gallery`, `/study-corner`, and `/contact` at 1280×800 desktop and 390×844 mobile, in light mode.
+
+**Baseline screenshots** (temporary browser QA output, outside the project):
+- Desktop: `/tmp/agent-browser/home-desktop.png`, `about-desktop.png`, `results-desktop.png`, `gallery-desktop.png`, `study-desktop.png`, `contact-desktop.png`.
+- Mobile: `/tmp/agent-browser/home-mobile.png`, `about-mobile.png`, `results-mobile.png`, `gallery-mobile.png`, `study-mobile.png`, `contact-mobile.png`.
+
+**Audit observations and priorities:**
+1. **Homepage hero is the highest-impact redesign.** Desktop shows the headline and paragraph taking many lines alongside a dense carousel, proof metrics, and separate trust strip; mobile stacks a long paragraph, two full-width CTAs, metrics, and then the photo. Shorten and sharpen the promise, keep a clear primary action, and bring the authentic visual into the mobile first impression sooner.
+2. **The overall visual foundation is already coherent.** Navy, gold, serif display headings, light surfaces, and real local photography are consistently recognizable. Prioritize composition, hierarchy, spacing, and typography details before changing the brand direction.
+3. **Excess vertical space is visible in both modes.** Desktop interior headers often consume a large portion of the first viewport before their main content begins; mobile headers stack breadcrumbs, kicker, heading, paragraph, metric/resource blocks, and filters before the core content. Compact those repeated headers and section paddings, while retaining readable separation.
+4. **Mobile heading and content wrapping need careful tuning.** Several page titles wrap to three lines; long intros and multiple metrics create extended first screens. Reduce copy and non-essential header stats, and check important actions/content are not pushed too far down.
+5. **Shared ticker/header take significant top-of-screen space on mobile.** The announcement text is clipped mid-message at the viewport edges as it scrolls. Retain the ticker if desired but make its motion and message boundaries feel intentional and avoid obscuring the first content view.
+6. **Results and Gallery pages should get visitors to the archive sooner.** Their headers and summary metrics precede the primary certificate/gallery content. Keep only high-value proof above the archive and tighten the transition to the useful content.
+7. **Study Corner’s interactive tabs are discoverable but dominate the page header.** Visually connect the tab choice to the active practice module with a tighter, more compact control group.
+8. **Contact page has a practical direct-contact layout.** Improve compactness and ensure the email/contact cards wrap cleanly at narrow widths; preserve direct call/WhatsApp/email actions.
+9. **Verify glyphs and factual claims.** Star-rating characters appear as an empty/unsupported glyph in the captures; replace with a reliable icon or text treatment. Confirm ratings, review counts, years, registration details, and testimonials are verifiable before emphasizing them.
+10. **Motion follow-up:** the existing reveal component is not currently referenced by the other source files. Decide where a small number of section reveals and image transitions add value; keep reduced-motion behavior and never hide content while waiting for an observer.
+
+**Visitor priority and homepage narrative confirmed:** communicate the institute’s offline English coaching in Falakata first; make batch exploration and admission/demo enquiry the primary paths; then establish trust through the teaching method/director, real student and award imagery, verified credentials, and direct contact details.
+
+**Step 1 completion check:** all six routes have desktop/mobile visual baselines and the primary redesign priorities are recorded. Proceed to Step 2 (design system and compact spacing rules) when requested.
