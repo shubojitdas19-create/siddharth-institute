@@ -113,7 +113,7 @@ export function AboutPageClient() {
   return (
     <div className="bg-white">
       {/* 1. EDITORIAL PAGE HERO */}
-      <section className="bg-white border-b border-slate-200 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18 overflow-x-clip">
+      <section className="bg-white border-b border-slate-200 section-padding-compact overflow-x-clip">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav
@@ -225,7 +225,7 @@ export function AboutPageClient() {
       {/* 2. FOUNDER & CENTRE HEAD FULL PROFILE */}
       <section
         id="faculty"
-        className="bg-surface-subtle border-b border-slate-200 py-14 sm:py-18 lg:py-22 overflow-x-clip"
+        className="bg-surface-subtle border-b border-slate-200 section-padding overflow-x-clip"
       >
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-11 items-start">
@@ -407,7 +407,7 @@ export function AboutPageClient() {
       </section>
 
       {/* 3. INTERACTIVE INSTITUTE STORY & OFFLINE PHILOSOPHY */}
-      <section className="bg-white border-b border-slate-200 py-14 sm:py-18 lg:py-22 overflow-x-clip">
+      <section className="bg-white border-b border-slate-200 section-padding overflow-x-clip">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.13em] text-gold-deep">
@@ -553,7 +553,7 @@ export function AboutPageClient() {
       </section>
 
       {/* 4. GOVERNMENT MSME / UDYAM REGISTRATION VERIFICATION */}
-      <section className="bg-surface-subtle border-b border-slate-200 py-14 sm:py-18 lg:py-22 overflow-x-clip">
+      <section className="bg-surface-subtle border-b border-slate-200 section-padding overflow-x-clip">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-11 items-center">
             {/* Left Real Extracted Udyam Certificate PNG Preview */}
@@ -676,7 +676,7 @@ export function AboutPageClient() {
       </section>
 
       {/* 5. ARCHITECTURAL CAMPUS VISIT & ADMISSIONS CTA */}
-      <section className="bg-white py-12 sm:py-16">
+      <section className="bg-white section-padding">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-primary text-white p-6 sm:p-10 lg:p-12 shadow-editorial relative overflow-hidden">
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">

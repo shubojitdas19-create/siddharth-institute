@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { INSTITUTE } from "@/data/institute";
@@ -17,13 +17,6 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -71,10 +64,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={cn(
-        "h-full scroll-smooth antialiased",
+        "h-full scroll-smooth antialiased bg-background",
         fraunces.variable,
         plusJakartaSans.variable,
-        jetbrainsMono.variable,
       )}
     >
       <body className="min-h-full flex flex-col overflow-x-clip bg-background text-foreground font-sans selection:bg-primary/15 selection:text-primary">

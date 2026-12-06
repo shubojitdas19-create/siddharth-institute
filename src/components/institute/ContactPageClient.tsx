@@ -119,7 +119,7 @@ export function ContactPageClient() {
   return (
     <div className="bg-white">
       {/* 1. EDITORIAL HEADER & DIRECT CHANNELS */}
-      <section className="bg-white border-b border-slate-200 pt-8 pb-12 sm:pt-12 sm:pb-16 overflow-x-clip">
+      <section className="bg-white border-b border-slate-200 section-padding-compact overflow-x-clip">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-8">
           <nav
             aria-label="Breadcrumb"
@@ -246,7 +246,7 @@ export function ContactPageClient() {
       </section>
 
       {/* 2. CAMPUS DESK DOSSIER + VALIDATED CONTACT FORM */}
-      <section className="bg-surface-subtle border-b border-slate-200 py-14 sm:py-18 lg:py-22 overflow-x-clip">
+      <section className="bg-surface-subtle border-b border-slate-200 section-padding overflow-x-clip">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* LEFT COLUMN (5 cols): Campus Address, Hours & Trust */}
@@ -580,7 +580,7 @@ export function ContactPageClient() {
       </section>
 
       {/* 3. EMBEDDED FALAKATA CAMPUS MAP */}
-      <section className="bg-white py-14 sm:py-18 overflow-x-clip">
+      <section className="bg-white section-padding overflow-x-clip">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">

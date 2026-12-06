@@ -54,7 +54,7 @@ export function GalleryPreview() {
   return (
     <section
       id="gallery"
-      className="bg-surface-subtle py-14 sm:py-18 lg:py-22 border-b border-slate-200 overflow-x-clip"
+      className="bg-surface-subtle section-padding border-b border-slate-200 overflow-x-clip"
     >
       <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Clean Split Section Header */}

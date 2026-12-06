@@ -98,7 +98,7 @@ export function GalleryPageClient() {
   return (
     <div className="bg-white">
       {/* 1. EDITORIAL HEADER */}
-      <section className="bg-white border-b border-slate-200 pt-8 pb-12 sm:pt-12 sm:pb-16 overflow-x-clip">
+      <section className="bg-white border-b border-slate-200 section-padding-compact overflow-x-clip">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-7">
           <nav
             aria-label="Breadcrumb"
@@ -164,7 +164,7 @@ export function GalleryPageClient() {
       {/* 2. FEATURED CLASSROOM VIDEO REELS */}
       <section
         id="videos"
-        className="bg-surface-subtle border-b border-slate-200 py-12 sm:py-16 overflow-x-clip"
+        className="bg-surface-subtle border-b border-slate-200 section-padding overflow-x-clip"
       >
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -227,7 +227,7 @@ export function GalleryPageClient() {
       </section>
 
       {/* 3. COMPLETE FILTERABLE PHOTO & VIDEO ARCHIVE */}
-      <section className="bg-white border-b border-slate-200 py-14 sm:py-18 lg:py-22 overflow-x-clip">
+      <section className="bg-white border-b border-slate-200 section-padding overflow-x-clip">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-7">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-1.5">
@@ -348,7 +348,7 @@ export function GalleryPageClient() {
       </section>
 
       {/* 4. CAMPUS VISIT CTA */}
-      <section className="bg-surface-subtle py-12 sm:py-16">
+      <section className="bg-surface-subtle section-padding">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-primary text-white p-6 sm:p-10 shadow-editorial flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">

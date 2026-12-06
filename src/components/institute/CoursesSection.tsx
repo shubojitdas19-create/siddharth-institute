@@ -241,7 +241,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
   return (
     <section
       id="courses"
-      className="relative bg-surface-subtle py-12 sm:py-16 lg:py-20 border-b border-slate-200 overflow-x-clip"
+      className="relative bg-surface-subtle section-padding border-b border-slate-200 overflow-x-clip"
     >
       {/* Subtle Top Luminous Wash */}
       <div

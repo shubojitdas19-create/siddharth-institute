@@ -97,7 +97,7 @@ export function ResultsPageClient() {
   return (
     <div className="bg-white">
       {/* 1. EDITORIAL HEADER */}
-      <section className="bg-white border-b border-slate-200 pt-8 pb-12 sm:pt-12 sm:pb-16 overflow-x-clip">
+      <section className="bg-white border-b border-slate-200 section-padding-compact overflow-x-clip">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-7">
           <nav
             aria-label="Breadcrumb"
@@ -209,7 +209,7 @@ export function ResultsPageClient() {
       {/* 2. ALL 9 OFFICIAL CERTIFICATES & GOVERNMENT REGISTRATION */}
       <section
         id="certificates"
-        className="bg-surface-subtle border-b border-slate-200 py-14 sm:py-18 lg:py-22 overflow-x-clip"
+        className="bg-surface-subtle border-b border-slate-200 section-padding overflow-x-clip"
       >
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
@@ -369,7 +369,7 @@ export function ResultsPageClient() {
       {/* 3. ANNUAL ACHIEVEMENT AWARD CEREMONY SHOWCASE */}
       <section
         id="awards"
-        className="bg-white border-b border-slate-200 py-14 sm:py-18 lg:py-22 overflow-x-clip"
+        className="bg-white border-b border-slate-200 section-padding overflow-x-clip"
       >
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -433,7 +433,7 @@ export function ResultsPageClient() {
       {/* 4. PARENT & STUDENT TESTIMONIALS */}
       <section
         id="testimonials"
-        className="bg-surface-subtle border-b border-slate-200 py-14 sm:py-18 lg:py-22 overflow-x-clip"
+        className="bg-surface-subtle border-b border-slate-200 section-padding overflow-x-clip"
       >
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="max-w-2xl space-y-2">
@@ -501,7 +501,7 @@ export function ResultsPageClient() {
       </section>
 
       {/* 5. CTA BANNER */}
-      <section className="bg-white py-12 sm:py-16">
+      <section className="bg-white section-padding">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-primary text-white p-6 sm:p-10 shadow-editorial flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">

@@ -43,7 +43,7 @@ export function ResultsPreview() {
   return (
     <section
       id="results"
-      className="bg-white py-14 sm:py-18 lg:py-22 border-b border-slate-200 overflow-x-clip"
+      className="bg-white section-padding border-b border-slate-200 overflow-x-clip"
     >
       <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         {/* Top Split Header */}

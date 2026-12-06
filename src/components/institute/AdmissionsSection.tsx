@@ -143,7 +143,7 @@ export function AdmissionsSection({
   return (
     <section
       id="admissions"
-      className="bg-white py-14 sm:py-18 lg:py-22 overflow-x-clip"
+      className="bg-white section-padding overflow-x-clip"
     >
       <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-11 items-start">

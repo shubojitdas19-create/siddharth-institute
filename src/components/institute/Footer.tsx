@@ -17,7 +17,7 @@ export function Footer({ onOpenLogin }: FooterProps) {
       {/* Subtle Regal Top Accent Line */}
       <div className="h-1 w-full bg-gradient-to-r from-primary via-cobalt to-gold" />
 
-      <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+      <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 section-padding-compact">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Brand Identity & Institutional Trust */}
           <div className="lg:col-span-4 space-y-4">

@@ -119,7 +119,7 @@ export function StudyCornerPageClient() {
   return (
     <div className="bg-white">
       {/* 1. EDITORIAL HEADER & INTERACTIVE TAB BAR */}
-      <section className="bg-white border-b border-slate-200 pt-8 pb-10 sm:pt-12 sm:pb-12 overflow-x-clip">
+      <section className="bg-white border-b border-slate-200 section-padding-compact overflow-x-clip">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-7">
           <nav
             aria-label="Breadcrumb"
@@ -220,7 +220,7 @@ export function StudyCornerPageClient() {
       </section>
 
       {/* 2. ACTIVE STUDY MODULE STAGE */}
-      <section className="bg-surface-subtle border-b border-slate-200 py-12 sm:py-16 lg:py-20 overflow-x-clip">
+      <section className="bg-surface-subtle border-b border-slate-200 section-padding overflow-x-clip">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div className="space-y-1">
@@ -709,7 +709,7 @@ export function StudyCornerPageClient() {
       </section>
 
       {/* 3. OFFLINE CLASSROOM COACHING CTA */}
-      <section className="bg-white py-12 sm:py-16">
+      <section className="bg-white section-padding">
         <div className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-primary text-white p-6 sm:p-10 shadow-editorial flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">

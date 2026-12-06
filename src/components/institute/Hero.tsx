@@ -78,7 +78,7 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-hero-canvas border-b border-slate-200/90">
-      <div className="relative mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20">
+      <div className="relative mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 section-padding-hero">
         {/* Main 12-Column Editorial Split */}
         <div className="grid grid-cols-1 items-center gap-9 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Editorial Authority & Clear Value Proposition */}

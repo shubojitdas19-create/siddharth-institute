@@ -175,4 +175,14 @@ Implement Steps 1–10 in order. Establish the design system and hero before bro
 
 **Visitor priority and homepage narrative confirmed:** communicate the institute’s offline English coaching in Falakata first; make batch exploration and admission/demo enquiry the primary paths; then establish trust through the teaching method/director, real student and award imagery, verified credentials, and direct contact details.
 
-**Step 1 completion check:** all six routes have desktop/mobile visual baselines and the primary redesign priorities are recorded. Proceed to Step 2 (design system and compact spacing rules) when requested.
+**Step 1 completion check:** all six routes have desktop/mobile visual baselines and the primary redesign priorities are recorded.
+
+## Step 2 — Design system and compact spacing completed
+- Added shared `section-padding`, `section-padding-compact`, and `section-padding-hero` utilities, backed by fluid spacing tokens for a consistent responsive rhythm.
+- Added a reusable `site-container` utility with a shared maximum width and responsive gutters for subsequent layout work.
+- Applied the compact/regular spacing system across homepage feature sections, shared footer, and the About, Results, Gallery, Study Corner, and Contact routes.
+- Kept the established white, navy, gold, and cool-neutral visual identity and preserved the existing semantic color-token system.
+- Reduced loaded font families to the existing display serif and body sans; monospace labels now use the system monospace stack.
+- Set the root `<html>` background token to match the site canvas and avoid exposed default canvas color.
+
+**Step 2 completion check:** shared spacing tokens/utilities are in place and applied to the main site sections without changing the established brand direction. Proceed to Step 3 (homepage hero) when requested.
