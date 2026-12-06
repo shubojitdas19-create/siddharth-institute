@@ -241,7 +241,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
   return (
     <section
       id="courses"
-      className="relative bg-surface-subtle section-padding border-b border-slate-200 overflow-x-clip"
+      className="relative bg-surface-subtle py-7 sm:py-8 lg:py-10 border-b border-slate-200 overflow-x-clip"
     >
       {/* Subtle Top Luminous Wash */}
       <div
@@ -250,23 +250,25 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
       />
 
       <div className="relative mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8">
-        {/* Compact Split Header + Crisp 3-Track Switcher */}
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.13em] text-gold-deep">
+        {/* Compact Section Heading + Responsive Course Switcher */}
+        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-1.5 lg:max-w-[28rem]">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-gold-deep sm:text-xs">
               <span className="h-[2px] w-5 rounded-full bg-gold" />
               <span>Courses &amp; Offline Batches</span>
             </div>
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[2.5rem] font-semibold leading-[1.12] text-slate-950">
-              Choose Your <span className="italic text-primary">Academic Track</span>
+            <h2 className="font-heading text-2xl font-semibold leading-[1.12] text-slate-950 sm:text-3xl lg:text-[2.125rem] xl:text-[2.5rem]">
+              Find Your <span className="italic text-primary">Learning Path</span>
             </h2>
+            <p className="max-w-[34rem] text-[13px] leading-relaxed text-slate-600 sm:text-sm">
+              Choose a school class, spoken-English level, or specialist subject batch.
+            </p>
           </div>
 
-          {/* Balanced 3-Track Switcher (Stacked Icon+Label on Mobile, Side-by-Side on sm+) */}
           <div
             role="tablist"
             aria-label="Course tracks"
-            className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200/90 bg-white p-1.5 shadow-[0_8px_24px_-14px_rgba(15,43,91,0.16)] lg:w-auto"
+            className="grid w-full grid-cols-3 gap-1 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-[0_8px_24px_-14px_rgba(15,43,91,0.16)] lg:w-[31rem] lg:shrink-0 xl:w-auto"
           >
             {TRACK_TABS.map((tab) => {
               const isActive = activeTrack === tab.id;
@@ -279,7 +281,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                   aria-selected={isActive}
                   onClick={() => setActiveTrack(tab.id)}
                   className={cn(
-                    "group flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-lg px-2 sm:px-4 py-2 sm:py-2.5 text-center sm:text-left transition-all duration-200 cursor-pointer min-w-0",
+                    "group flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-center transition-all duration-200 hover:-translate-y-0.5 sm:flex-row sm:justify-start sm:gap-2 sm:px-2.5 sm:text-left xl:px-3", 
                     isActive
                       ? "bg-primary text-white shadow-[0_8px_18px_-8px_rgba(15,43,91,0.6)]"
                       : "text-slate-600 hover:bg-surface-subtle hover:text-primary",
@@ -287,22 +289,22 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                 >
                   <span
                     className={cn(
-                      "flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-md transition-colors",
+                      "flex size-7 shrink-0 items-center justify-center rounded-lg transition-colors sm:size-8 lg:hidden xl:flex xl:size-8",
                       isActive
                         ? "bg-white/15 text-gold"
                         : "bg-surface-mist/80 text-primary group-hover:bg-primary/10",
                     )}
                   >
-                    <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    <Icon className="size-4" />
                   </span>
                   <span className="flex flex-col leading-tight min-w-0">
-                    <span className="text-[11.5px] sm:text-[13.5px] font-bold truncate">
+                    <span className="max-w-full truncate text-[10.5px] font-bold sm:text-xs xl:text-[13px]">
                       <span className="hidden sm:inline">{tab.label}</span>
                       <span className="sm:hidden">{tab.mobileLabel}</span>
                     </span>
                     <span
                       className={cn(
-                        "hidden sm:inline text-[11px] font-medium",
+                        "hidden text-[10px] font-medium xl:inline", 
                         isActive ? "text-white/75" : "text-slate-400",
                       )}
                     >
@@ -321,7 +323,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
         {activeTrack === "academic" && (
           <div
             key="track-academic"
-            className="mt-5 sm:mt-8 animate-panel-enter space-y-4"
+            className="mt-4 flex flex-col gap-3 animate-panel-enter sm:mt-5"
           >
             {/* Wing Selector Bar */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -374,7 +376,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                 })}
               </div>
 
-              <div className="hidden lg:flex items-center gap-4 text-xs font-medium text-slate-500">
+              <div className="hidden xl:flex items-center gap-4 text-xs font-medium text-slate-500">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-gold-deep" />
                   Subhash Pally, Falakata
@@ -387,7 +389,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
             </div>
 
             {/* MOBILE-ONLY ZERO-CLIP GRID SELECTOR (No horizontal scroll slicing!) */}
-            <div className="lg:hidden rounded-xl border border-slate-200 bg-white p-3 space-y-2.5 shadow-xs">
+            <div className="lg:hidden flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-xs">
               <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 px-0.5">
                 <span>
                   {activeWing === "primary"
@@ -567,12 +569,12 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
             <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 bg-white shadow-editorial">
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* DESKTOP LEFT COLUMN (5 cols): Tactile Class Selector Rail */}
-                <div className="hidden lg:flex lg:col-span-5 border-r border-slate-200 bg-slate-50/80 p-5 xl:p-6 flex-col justify-between gap-4">
+                <div className="hidden lg:flex lg:col-span-5 flex-col justify-between gap-3.5 border-r border-slate-200 bg-slate-50/80 p-4 xl:p-5">
                   {/* PRIMARY WING SELECTOR */}
                   {activeWing === "primary" && (
                     <div
                       key="wing-primary"
-                      className="space-y-4 animate-panel-enter"
+                      className="flex flex-col gap-3.5 animate-panel-enter"
                     >
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
@@ -700,7 +702,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                   {activeWing === "secondary" && (
                     <div
                       key="wing-secondary"
-                      className="space-y-4 animate-panel-enter"
+                      className="flex flex-col gap-3.5 animate-panel-enter"
                     >
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
@@ -800,7 +802,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                   {activeWing === "higher-secondary" && (
                     <div
                       key="wing-hs"
-                      className="space-y-4 animate-panel-enter"
+                      className="flex flex-col gap-3.5 animate-panel-enter"
                     >
                       <div>
                         <div className="flex items-center justify-between mb-2.5">
@@ -964,7 +966,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
                     </div>
 
                     {/* Crisp Spotlight Details */}
-                    <div className="p-4 sm:p-6 lg:p-7 space-y-4 sm:space-y-5">
+                    <div className="flex flex-col gap-3 p-4 sm:gap-4 sm:p-5 lg:p-6">
                       <p className="text-[13.5px] sm:text-[15px] leading-relaxed text-slate-600">
                         {selectedAcademic.focus}
                       </p>
@@ -1113,7 +1115,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
         {activeTrack === "spoken" && (
           <div
             key="track-spoken"
-            className="mt-5 sm:mt-8 animate-panel-enter space-y-4 sm:space-y-5"
+            className="mt-4 flex flex-col gap-3 animate-panel-enter sm:mt-5 sm:gap-4"
           >
             {/* Interactive 5-Step Animated Progress Ladder */}
             <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-xs">
@@ -1359,7 +1361,7 @@ export function CoursesSection({ onSelectBatch }: CoursesSectionProps) {
         {activeTrack === "special" && (
           <div
             key="track-special"
-            className="mt-5 sm:mt-8 animate-panel-enter grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2"
+            className="mt-4 animate-panel-enter grid grid-cols-1 gap-4 sm:mt-5 sm:gap-5 md:grid-cols-2"
           >
             {SPECIAL_SUBJECT_BATCHES.map((batch) => {
               const Icon =
