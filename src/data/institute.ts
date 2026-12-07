@@ -87,8 +87,8 @@ export const INSTITUTE = {
     mapsDirectionsUrl:
       "https://www.google.com/maps/search/?api=1&query=Subhash+Pally+Falakata+Alipurduar+West+Bengal+735211",
     visitingHours: [
-      { days: "Monday – Saturday", hours: "7:00 AM – 12:30 PM & 3:00 PM – 8:00 PM" },
-      { days: "Sunday", hours: "Special Spoken Sessions & Parent Counseling (By Appointment)" },
+      { days: "Monday – Sunday", hours: "7:00 AM – 12:30 PM & 3:00 PM – 8:00 PM" },
+      { days: "Sunday", hours: "Regular Classes, Special Spoken Sessions & Parent Counseling" },
     ],
   },
   announcements: [

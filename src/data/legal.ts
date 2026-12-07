@@ -299,7 +299,7 @@ export const ADMISSION_POLICY: LegalDocument = {
       id: "schedule",
       title: "Schedule, holidays and absence",
       body: [
-        `Regular classes run Monday to Saturday. Timings are shared at admission and may be adjusted for exams, festivals or unavoidable reasons, with notice to parents. Please inform us in advance when a student will be absent so that missed work can be explained.`,
+        `Regular classes run Monday to Sunday. Timings are shared at admission and may be adjusted for exams, festivals or unavoidable reasons, with notice to parents. Please inform us in advance when a student will be absent so that missed work can be explained.`,
       ],
     },
     {

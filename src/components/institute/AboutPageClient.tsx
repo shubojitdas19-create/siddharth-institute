@@ -482,7 +482,7 @@ export function AboutPageClient() {
                       className="h-4 w-4 shrink-0 text-gold"
                       aria-hidden="true"
                     />
-                    <span>Mon – Sat · 7:00 AM – 8:00 PM</span>
+                    <span>Mon – Sun · 7:00 AM – 8:00 PM</span>
                   </span>
                 </div>
               </div>

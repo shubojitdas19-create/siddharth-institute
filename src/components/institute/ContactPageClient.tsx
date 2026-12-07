@@ -185,7 +185,7 @@ export function ContactPageClient() {
                   {INSTITUTE.contact.phoneDisplay}
                 </p>
                 <p className="mt-0.5 text-[11px] text-slate-500">
-                  Mon – Sat · Campus Hours
+                  Mon – Sun · Campus Hours
                 </p>
               </div>
             </a>

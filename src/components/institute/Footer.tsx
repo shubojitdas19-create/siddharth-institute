@@ -262,7 +262,7 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <span className="leading-relaxed">
-                  Mon – Sat · 7:00 AM – 12:30 PM &amp; 3:00 PM – 8:00 PM
+                  Mon – Sun · 7:00 AM – 12:30 PM &amp; 3:00 PM – 8:00 PM
                 </span>
               </li>
             </ul>
