@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { INSTITUTE } from "@/data/institute";
 import { LEGAL_DOCUMENTS } from "@/data/legal";
+import { usePortalLinks } from "@/lib/portal-links";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const EXPLORE_LINKS = [
@@ -58,6 +59,7 @@ function FacebookIcon({ className }: { className?: string }) {
 }
 
 export function Footer() {
+  const portalLinks = usePortalLinks();
   const currentYear = 2026;
   const { contact } = INSTITUTE;
 
@@ -189,7 +191,7 @@ export function Footer() {
               <ColumnHeading>Portal Access</ColumnHeading>
               <div className="flex flex-wrap items-center gap-2">
                 <a
-                  href={INSTITUTE.studentPortalUrl}
+                  href={portalLinks.studentPortalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-gold hover:text-gold ${focusRing}`}
@@ -198,7 +200,7 @@ export function Footer() {
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
                 <a
-                  href={INSTITUTE.staffPortalUrl}
+                  href={portalLinks.staffPortalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-gold hover:text-gold ${focusRing}`}
@@ -207,7 +209,7 @@ export function Footer() {
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
                 <a
-                  href={INSTITUTE.adminPortalUrl}
+                  href={portalLinks.adminPortalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-gold hover:text-gold ${focusRing}`}

@@ -1,12 +1,20 @@
 import { NextResponse } from "next/server";
 
-const PORTAL_API_BASE = (
-  process.env.PORTAL_API_URL ||
-  process.env.NEXT_PUBLIC_PORTAL_URL ||
-  "https://portal.siddharth-institute.in"
-).replace(/\/+$/, "");
+function resolvePortalApiBase(request: Request): string {
+  const explicit =
+    process.env.PORTAL_API_URL || process.env.NEXT_PUBLIC_PORTAL_URL;
+  if (explicit) {
+    return explicit.replace(/\/+$/, "");
+  }
+  const host = request.headers.get("host") || "";
+  if (host.startsWith("localhost") || host.startsWith("127.0.0.1")) {
+    return "http://localhost:3000";
+  }
+  return "https://portal.siddharth-institute.in";
+}
 
 export async function POST(request: Request) {
+  const portalApiBase = resolvePortalApiBase(request);
   const body = await request.json().catch(() => null);
 
   const studentName = String(body?.student_name || "").trim().slice(0, 120);
@@ -38,7 +46,7 @@ export async function POST(request: Request) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6000);
 
-    const upstream = await fetch(`${PORTAL_API_BASE}/api/public/admission`, {
+    const upstream = await fetch(`${portalApiBase}/api/public/admission`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

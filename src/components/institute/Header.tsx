@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { INSTITUTE } from "@/data/institute";
+import { usePortalLinks } from "@/lib/portal-links";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const NAV_LINKS = [
@@ -48,6 +49,7 @@ function isCurrentNavItem(href: string, pathname: string) {
 
 export function Header() {
   const pathname = usePathname();
+  const portalLinks = usePortalLinks();
   const [loginMenuOpen, setLoginMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -190,7 +192,7 @@ export function Header() {
                 </p>
                 <div className="mt-1 space-y-1">
                   <a
-                    href={INSTITUTE.studentPortalUrl}
+                    href={portalLinks.studentPortalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     role="menuitem"
@@ -212,7 +214,7 @@ export function Header() {
                   </a>
 
                   <a
-                    href={INSTITUTE.staffPortalUrl}
+                    href={portalLinks.staffPortalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     role="menuitem"
@@ -234,7 +236,7 @@ export function Header() {
                   </a>
 
                   <a
-                    href={INSTITUTE.adminPortalUrl}
+                    href={portalLinks.adminPortalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     role="menuitem"
@@ -373,7 +375,7 @@ export function Header() {
                   </p>
                   <div className="grid grid-cols-3 gap-2">
                     <a
-                      href={INSTITUTE.studentPortalUrl}
+                      href={portalLinks.studentPortalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileOpen(false)}
@@ -389,7 +391,7 @@ export function Header() {
                     </a>
 
                     <a
-                      href={INSTITUTE.staffPortalUrl}
+                      href={portalLinks.staffPortalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileOpen(false)}
@@ -405,7 +407,7 @@ export function Header() {
                     </a>
 
                     <a
-                      href={INSTITUTE.adminPortalUrl}
+                      href={portalLinks.adminPortalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileOpen(false)}
