@@ -7,6 +7,7 @@ import {
   type TrackId,
 } from "@/data/batches";
 import { Hero } from "./Hero";
+import { ClassroomInAction } from "./ClassroomInAction";
 import { CoursesSection } from "./CoursesSection";
 import { AdvanceMethod } from "./AdvanceMethod";
 import { DirectorSpotlight } from "./DirectorSpotlight";
@@ -50,6 +51,9 @@ export function HomePageClient() {
   return (
     <>
       <Hero />
+      <MotionReveal>
+        <ClassroomInAction />
+      </MotionReveal>
       <MotionReveal>
         <CoursesSection onSelectBatch={handleSelectBatch} />
       </MotionReveal>

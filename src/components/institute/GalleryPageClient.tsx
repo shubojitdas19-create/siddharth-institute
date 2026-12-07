@@ -4,40 +4,59 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
+  BookOpen,
   Camera,
-  ChevronLeft,
-  ChevronRight,
+  ClipboardCheck,
   Film,
+  LayoutGrid,
   MapPin,
+  Mic,
   Play,
   ZoomIn,
 } from "lucide-react";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import {
   GALLERY_CATEGORIES,
   GALLERY_ITEMS,
+  getShowcaseItems,
+  SHOWCASE_COLLECTIONS,
   type GalleryCategory,
   type GalleryItem,
+  type ShowcaseCollectionId,
 } from "@/data/gallery";
 import { INSTITUTE } from "@/data/institute";
 import { cn } from "@/lib/utils";
 import { MotionReveal } from "./MotionReveal";
+import { GalleryPhotoModal, GalleryVideoModal } from "./GalleryMediaModals";
+import { ShowcaseMediaCard } from "./ShowcaseMediaCard";
 
 type FilterId = "all" | GalleryCategory;
 
-const VIDEO_ITEMS = GALLERY_ITEMS.filter((item) => item.type === "video");
-const PHOTO_COUNT = GALLERY_ITEMS.filter((item) => item.type === "photo").length;
+const LOCAL_REELS = GALLERY_ITEMS.filter(
+  (item) => item.type === "video" && !item.driveFileId,
+);
+const ALL_VIDEOS = GALLERY_ITEMS.filter((item) => item.type === "video");
+
+const COLLECTION_ICONS: Record<ShowcaseCollectionId, typeof Mic> = {
+  "phonic-fun": Mic,
+  "reading-skills": BookOpen,
+  "weekly-grammar": ClipboardCheck,
+  "csc-olympiad": Award,
+};
 
 export function GalleryPageClient() {
   const [selectedCategory, setSelectedCategory] = useState<FilterId>("all");
+  const [expandedSections, setExpandedSections] = useState<
+    Partial<Record<ShowcaseCollectionId, boolean>>
+  >({});
+  const [modalPhotos, setModalPhotos] = useState<GalleryItem[]>([]);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+  const [modalVideos, setModalVideos] = useState<GalleryItem[]>([]);
   const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
+
+  function toggleSectionExpand(id: ShowcaseCollectionId) {
+    setExpandedSections((prev) => ({ ...prev, [id]: !prev[id] }));
+  }
 
   const filteredItems =
     selectedCategory === "all"
@@ -46,32 +65,33 @@ export function GalleryPageClient() {
 
   const filteredPhotos = filteredItems.filter((item) => item.type === "photo");
 
-  const activePhoto: GalleryItem | null =
-    activePhotoIndex !== null ? filteredPhotos[activePhotoIndex] ?? null : null;
-
-  const activeVideo: GalleryItem | null =
-    activeVideoIndex !== null ? VIDEO_ITEMS[activeVideoIndex] ?? null : null;
-
   function handleSelectCategory(id: FilterId) {
     setSelectedCategory(id);
     setActivePhotoIndex(null);
   }
 
-  function openMedia(item: GalleryItem) {
+  function openMedia(item: GalleryItem, scopeItems?: GalleryItem[]) {
     if (item.type === "video") {
-      const idx = VIDEO_ITEMS.findIndex((v) => v.id === item.id);
+      const list = scopeItems
+        ? scopeItems.filter((i) => i.type === "video")
+        : ALL_VIDEOS;
+      const idx = list.findIndex((v) => v.id === item.id);
+      setModalVideos(list);
       setActiveVideoIndex(idx >= 0 ? idx : 0);
       return;
     }
-    const idx = filteredPhotos.findIndex((p) => p.id === item.id);
+    const list = scopeItems
+      ? scopeItems.filter((i) => i.type === "photo")
+      : filteredPhotos;
+    const idx = list.findIndex((p) => p.id === item.id);
+    setModalPhotos(list);
     setActivePhotoIndex(idx >= 0 ? idx : 0);
   }
 
   function stepPhoto(delta: number) {
-    if (activePhotoIndex === null || filteredPhotos.length === 0) return;
+    if (activePhotoIndex === null || modalPhotos.length === 0) return;
     setActivePhotoIndex(
-      (activePhotoIndex + delta + filteredPhotos.length) %
-        filteredPhotos.length,
+      (activePhotoIndex + delta + modalPhotos.length) % modalPhotos.length,
     );
   }
 
@@ -80,21 +100,21 @@ export function GalleryPageClient() {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "ArrowRight") {
         setActivePhotoIndex((prev) =>
-          prev === null || filteredPhotos.length === 0
+          prev === null || modalPhotos.length === 0
             ? null
-            : (prev + 1) % filteredPhotos.length,
+            : (prev + 1) % modalPhotos.length,
         );
       } else if (e.key === "ArrowLeft") {
         setActivePhotoIndex((prev) =>
-          prev === null || filteredPhotos.length === 0
+          prev === null || modalPhotos.length === 0
             ? null
-            : (prev - 1 + filteredPhotos.length) % filteredPhotos.length,
+            : (prev - 1 + modalPhotos.length) % modalPhotos.length,
         );
       }
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activePhotoIndex, filteredPhotos.length]);
+  }, [activePhotoIndex, modalPhotos.length]);
 
   return (
     <div className="bg-white">
@@ -131,22 +151,168 @@ export function GalleryPageClient() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs">
                 <Camera className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                <span>{PHOTO_COUNT} Photos</span>
+                <span>Campus Photos</span>
               </span>
               <a
                 href="#videos"
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:border-primary/40 hover:text-primary"
               >
                 <Film className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
-                <span>{VIDEO_ITEMS.length} Reels</span>
+                <span>Classroom Videos</span>
               </a>
               <span className="inline-flex items-center rounded-full bg-primary/8 px-3 py-1.5 text-xs font-semibold text-primary">
                 100% Real Offline
               </span>
             </div>
           </div>
+
+          {/* Quick Section Jump Links */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            {SHOWCASE_COLLECTIONS.map((col) => {
+              const Icon = COLLECTION_ICONS[col.id];
+              return (
+                <a
+                  key={col.id}
+                  href={`#${col.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-primary hover:text-primary"
+                >
+                  <Icon className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
+                  <span>{col.shortLabel}</span>
+                </a>
+              );
+            })}
+          </div>
         </div>
       </section>
+
+      {/* 1B. DEDICATED SHOWCASE SECTIONS FOR ALL 4 COLLECTIONS */}
+      {SHOWCASE_COLLECTIONS.map((col, colIdx) => {
+        const Icon = COLLECTION_ICONS[col.id];
+        const colItems = getShowcaseItems(col.id);
+        const isSubtle = colIdx % 2 === 0;
+        const isOlympiad = col.id === "csc-olympiad";
+        const isExpanded = Boolean(expandedSections[col.id]);
+        const slideBase =
+          colItems.length <= 2 ? [...colItems, ...colItems] : colItems;
+
+        return (
+          <MotionReveal key={col.id}>
+            <section
+              id={col.id}
+              className={cn(
+                "overflow-x-clip border-b border-slate-200 section-padding-compact",
+                isSubtle ? "bg-surface-subtle" : "bg-white",
+              )}
+            >
+              <div className="site-container space-y-5">
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                  <div className="space-y-1">
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.13em] text-gold-deep">
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>
+                        {col.eyebrow} · {col.highlightBadge}
+                      </span>
+                    </div>
+                    <h2 className="font-heading text-2xl font-semibold text-slate-950 sm:text-3xl">
+                      {col.title}
+                    </h2>
+                    <p className="max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+                      {col.description}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleSectionExpand(col.id)}
+                    className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 self-start rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-primary shadow-2xs transition-colors hover:border-primary hover:bg-primary hover:text-white sm:self-auto"
+                  >
+                    {isExpanded ? (
+                      <>
+                        <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                        <span>Auto-Slide View</span>
+                      </>
+                    ) : (
+                      <>
+                        <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>View All</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {isExpanded ? (
+                  <div
+                    className={cn(
+                      "animate-panel-enter grid gap-4",
+                      colItems.length === 2
+                        ? "grid-cols-1 sm:grid-cols-2"
+                        : isOlympiad
+                          ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+                          : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
+                    )}
+                  >
+                    {colItems.map((item) => (
+                      <ShowcaseMediaCard
+                        key={item.id}
+                        item={item}
+                        onClick={() => openMedia(item, colItems)}
+                        aspectClass={isOlympiad ? "aspect-[3/4]" : "aspect-[16/10]"}
+                        showFooterCaption
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="w-full overflow-hidden py-1 sm:[mask-image:linear-gradient(to_right,transparent_0,_black_36px,_black_calc(100%-36px),transparent_100%)]">
+                    <div className="animate-section-marquee items-stretch gap-4 pr-4">
+                      {slideBase.map((item, idx) => (
+                        <div
+                          key={`${col.id}-a-${idx}-${item.id}`}
+                          className={cn(
+                            "shrink-0",
+                            isOlympiad
+                              ? "w-[220px] sm:w-[240px]"
+                              : "w-[260px] sm:w-[300px]",
+                          )}
+                        >
+                          <ShowcaseMediaCard
+                            item={item}
+                            onClick={() => openMedia(item, colItems)}
+                            aspectClass={
+                              isOlympiad ? "aspect-[3/4]" : "aspect-[16/10]"
+                            }
+                            showFooterCaption
+                          />
+                        </div>
+                      ))}
+                      {slideBase.map((item, idx) => (
+                        <div
+                          key={`${col.id}-b-${idx}-${item.id}`}
+                          aria-hidden="true"
+                          className={cn(
+                            "shrink-0",
+                            isOlympiad
+                              ? "w-[220px] sm:w-[240px]"
+                              : "w-[260px] sm:w-[300px]",
+                          )}
+                        >
+                          <ShowcaseMediaCard
+                            item={item}
+                            onClick={() => openMedia(item, colItems)}
+                            aspectClass={
+                              isOlympiad ? "aspect-[3/4]" : "aspect-[16/10]"
+                            }
+                            showFooterCaption
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
+          </MotionReveal>
+        );
+      })}
 
       {/* 2. FEATURED CLASSROOM VIDEO REELS */}
       <MotionReveal>
@@ -159,12 +325,12 @@ export function GalleryPageClient() {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.13em] text-gold-deep">
                 <Film className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Classroom Reels ({VIDEO_ITEMS.length})</span>
+                <span>Featured Campus Reels</span>
               </div>
               <h2 className="font-heading text-2xl font-semibold text-slate-950 sm:text-3xl">
                 Watch Our{" "}
                 <span className="italic text-primary">
-                  Classrooms in Action
+                  Offline Campus Reels
                 </span>
               </h2>
             </div>
@@ -174,41 +340,14 @@ export function GalleryPageClient() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 sm:gap-5">
-            {VIDEO_ITEMS.map((video, idx) => (
-              <button
+            {LOCAL_REELS.map((video) => (
+              <ShowcaseMediaCard
                 key={video.id}
-                type="button"
-                onClick={() => setActiveVideoIndex(idx)}
-                className="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-xs transition-all hover:shadow-editorial focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                <div className="relative aspect-[16/9] overflow-hidden bg-slate-950">
-                  <img
-                    src={video.poster}
-                    alt={video.title}
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 bg-slate-950/35 transition-colors group-hover:bg-slate-950/25" />
-                  <span className="absolute top-3 left-3 rounded-md border border-white/15 bg-primary/95 px-2.5 py-1 text-[10.5px] font-semibold text-gold">
-                    Reel 0{idx + 1} · {video.dateLabel}
-                  </span>
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-13 w-13 items-center justify-center rounded-full bg-gold text-slate-950 shadow-xl transition-transform duration-300 group-hover:scale-110 sm:h-15 sm:w-15">
-                      <Play className="ml-0.5 h-5 w-5 fill-current sm:h-6 sm:w-6" />
-                    </span>
-                  </span>
-                </div>
-                <div className="space-y-1 p-4 sm:p-5">
-                  <h3 className="font-heading text-base font-semibold text-slate-950 transition-colors group-hover:text-primary sm:text-lg">
-                    {video.title}
-                  </h3>
-                  <p className="line-clamp-2 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
-                    {video.caption}
-                  </p>
-                </div>
-              </button>
+                item={video}
+                onClick={() => openMedia(video, LOCAL_REELS)}
+                aspectClass="aspect-[16/9]"
+                showFooterCaption
+              />
             ))}
           </div>
         </div>
@@ -232,9 +371,7 @@ export function GalleryPageClient() {
             </div>
 
             <p className="text-xs font-semibold text-slate-600">
-              Showing{" "}
-              <span className="text-primary">{filteredItems.length}</span> of{" "}
-              {GALLERY_ITEMS.length} items
+              Filter by category
             </p>
           </div>
 
@@ -245,10 +382,6 @@ export function GalleryPageClient() {
             className="flex flex-wrap gap-2"
           >
             {GALLERY_CATEGORIES.map((cat) => {
-              const count =
-                cat.id === "all"
-                  ? GALLERY_ITEMS.length
-                  : GALLERY_ITEMS.filter((i) => i.category === cat.id).length;
               const active = selectedCategory === cat.id;
               return (
                 <button
@@ -265,16 +398,6 @@ export function GalleryPageClient() {
                   )}
                 >
                   <span>{cat.label}</span>
-                  <span
-                    className={cn(
-                      "rounded px-1.5 py-0.5 font-mono text-[10.5px]",
-                      active
-                        ? "bg-white/15 text-gold"
-                        : "bg-white text-slate-500",
-                    )}
-                  >
-                    {count}
-                  </span>
                 </button>
               );
             })}
@@ -379,126 +502,20 @@ export function GalleryPageClient() {
         </div>
       </section>
 
-      {/* PHOTO LIGHTBOX MODAL */}
-      <Dialog
-        open={activePhoto !== null}
-        onOpenChange={(open) => {
-          if (!open) setActivePhotoIndex(null);
-        }}
-      >
-        <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-0 sm:max-w-4xl">
-          {activePhoto && activePhotoIndex !== null && (
-            <>
-              <DialogHeader className="shrink-0 border-b border-slate-200 bg-surface-subtle px-5 py-3.5 pr-12 text-left">
-                <div className="flex items-center gap-2">
-                  <span className="rounded bg-gold-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-gold-deep">
-                    {activePhotoIndex + 1} / {filteredPhotos.length}
-                  </span>
-                  <span className="text-[11px] font-semibold text-slate-500">
-                    {activePhoto.dateLabel ?? activePhoto.category}
-                  </span>
-                </div>
-                <DialogTitle className="mt-1 font-heading text-base font-semibold normal-case tracking-normal text-slate-950 sm:text-lg">
-                  {activePhoto.title}
-                </DialogTitle>
-                <DialogDescription className="mt-0.5 line-clamp-2 text-xs text-slate-600">
-                  {activePhoto.caption}
-                </DialogDescription>
-              </DialogHeader>
+      {/* SHARED PHOTO & VIDEO MODALS */}
+      <GalleryPhotoModal
+        photos={modalPhotos}
+        activeIndex={activePhotoIndex}
+        onClose={() => setActivePhotoIndex(null)}
+        onStep={stepPhoto}
+      />
 
-              <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-slate-950 p-2 sm:p-4">
-                <img
-                  src={activePhoto.src}
-                  alt={activePhoto.title}
-                  referrerPolicy="no-referrer"
-                  className="max-h-[60vh] w-auto max-w-full rounded-lg object-contain"
-                />
-              </div>
-
-              <div className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-200 bg-white px-5 py-3">
-                <p className="hidden text-[11.5px] text-slate-500 sm:block">
-                  Use Left / Right arrow keys to browse photos.
-                </p>
-                <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
-                  <button
-                    type="button"
-                    onClick={() => stepPhoto(-1)}
-                    className="inline-flex h-9 cursor-pointer items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-700 transition-colors hover:border-primary hover:text-primary"
-                  >
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                    <span>Previous</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => stepPhoto(1)}
-                    className="inline-flex h-9 cursor-pointer items-center justify-center gap-1 rounded-lg bg-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-navy-deep"
-                  >
-                    <span>Next Photo</span>
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
-
-      {/* CLASSROOM VIDEO PLAYER MODAL */}
-      <Dialog
-        open={activeVideo !== null}
-        onOpenChange={(open) => {
-          if (!open) setActiveVideoIndex(null);
-        }}
-      >
-        <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-0 sm:max-w-2xl">
-          {activeVideo && activeVideoIndex !== null && (
-            <>
-              <DialogHeader className="shrink-0 border-b border-slate-200 bg-surface-subtle px-5 py-3.5 pr-12 text-left">
-                <DialogTitle className="font-heading text-base font-semibold normal-case tracking-normal text-slate-950 sm:text-lg">
-                  {activeVideo.title}
-                </DialogTitle>
-                <DialogDescription className="mt-0.5 line-clamp-2 text-xs text-slate-600">
-                  {activeVideo.caption}
-                </DialogDescription>
-              </DialogHeader>
-
-              <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-slate-950">
-                <video
-                  key={activeVideo.id}
-                  src={activeVideo.src}
-                  poster={activeVideo.poster}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="max-h-[60vh] w-full object-contain"
-                />
-              </div>
-
-              <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-slate-200 bg-white px-5 py-3">
-                {VIDEO_ITEMS.map((v, idx) => (
-                  <button
-                    key={v.id}
-                    type="button"
-                    onClick={() => setActiveVideoIndex(idx)}
-                    className={cn(
-                      "inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors",
-                      idx === activeVideoIndex
-                        ? "border-primary bg-primary text-white"
-                        : "border-slate-300 bg-white text-slate-700 hover:border-primary hover:text-primary",
-                    )}
-                  >
-                    <Play
-                      className="h-3.5 w-3.5 shrink-0 fill-current"
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">Reel 0{idx + 1}</span>
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+      <GalleryVideoModal
+        videos={modalVideos}
+        activeIndex={activeVideoIndex}
+        onClose={() => setActiveVideoIndex(null)}
+        onSelectIndex={setActiveVideoIndex}
+      />
     </div>
   );
 }

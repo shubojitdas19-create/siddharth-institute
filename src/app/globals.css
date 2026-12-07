@@ -241,19 +241,19 @@
 
 @keyframes institute-gentle-rise {
   from {
-    opacity: 0.72;
-    transform: translate3d(0, 14px, 0);
+    opacity: 0.12;
+    transform: translate3d(0, 26px, 0) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 @keyframes institute-gentle-scale {
   from {
-    opacity: 0.8;
-    transform: scale(0.985);
+    opacity: 0.12;
+    transform: scale(0.955);
   }
   to {
     opacity: 1;
@@ -311,11 +311,11 @@
 }
 
 .animate-gentle-rise {
-  animation: institute-gentle-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: institute-gentle-rise 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-gentle-scale {
-  animation: institute-gentle-scale 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: institute-gentle-scale 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-marquee {
@@ -327,6 +327,44 @@
 .animate-marquee:hover,
 .animate-marquee.is-paused {
   animation-play-state: paused;
+}
+
+.animate-showcase-marquee {
+  display: flex;
+  width: max-content;
+  animation: institute-marquee 44s linear infinite;
+}
+
+.animate-showcase-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: institute-marquee 52s linear infinite reverse;
+}
+
+.animate-showcase-marquee:hover,
+.animate-showcase-marquee:focus-within,
+.animate-showcase-marquee.is-paused,
+.animate-showcase-marquee-reverse:hover,
+.animate-showcase-marquee-reverse:focus-within,
+.animate-showcase-marquee-reverse.is-paused,
+.animate-section-marquee:hover,
+.animate-section-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+.animate-section-marquee {
+  display: flex;
+  width: max-content;
+  animation: institute-marquee 34s linear infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .animate-subtle-float {
@@ -434,6 +472,9 @@
   .animate-gentle-rise,
   .animate-gentle-scale,
   .animate-marquee,
+  .animate-showcase-marquee,
+  .animate-showcase-marquee-reverse,
+  .animate-section-marquee,
   .animate-subtle-float,
   .animate-hero-progress,
   .animate-ken-burns,
