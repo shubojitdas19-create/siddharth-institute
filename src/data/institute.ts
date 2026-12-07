@@ -45,6 +45,10 @@ export interface DirectorProfile {
   spokenActivities: string[];
 }
 
+const PORTAL_BASE_URL = (
+  process.env.NEXT_PUBLIC_PORTAL_URL || "https://portal.siddharth-institute.in"
+).replace(/\/+$/, "");
+
 export const INSTITUTE = {
   fullName: "SIDDHARTHA INSTITUTE FOR ENGLISH (ADVANCE ENGLISH)",
   brandTitle: "Siddhartha Institute for English",
@@ -60,8 +64,11 @@ export const INSTITUTE = {
   nicClassification: "85491 — Academic Tutoring Services",
   googleRating: "5.0",
   googleReviewCount: "20+ Verified Reviews",
-  adminPortalUrl:
-    "https://siddharth-institute.vercel.app/login?next=%2Fadmin%2Facademic-management",
+  portalBaseUrl: PORTAL_BASE_URL,
+  studentPortalUrl: `${PORTAL_BASE_URL}/student/login`,
+  staffPortalUrl: `${PORTAL_BASE_URL}/staff/login`,
+  adminPortalUrl: `${PORTAL_BASE_URL}/login?next=%2Fadmin%2Facademic-management`,
+  verifyStudentBaseUrl: `${PORTAL_BASE_URL}/verify/student`,
   contact: {
     phoneDisplay: "+91 73845 36117",
     phoneRaw: "+917384536117",

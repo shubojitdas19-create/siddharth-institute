@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   Award,
   BookOpen,
+  Briefcase,
   ChevronDown,
   ChevronRight,
   GraduationCap,
@@ -29,12 +30,7 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { INSTITUTE } from "@/data/institute";
-import type { PortalRole } from "./LoginModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-
-interface HeaderProps {
-  onOpenLogin: (role: PortalRole) => void;
-}
 
 const NAV_LINKS = [
   { label: "Courses", href: "/#courses", icon: BookOpen },
@@ -50,7 +46,7 @@ function isCurrentNavItem(href: string, pathname: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Header({ onOpenLogin }: HeaderProps) {
+export function Header() {
   const pathname = usePathname();
   const [loginMenuOpen, setLoginMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -87,12 +83,6 @@ export function Header({ onOpenLogin }: HeaderProps) {
       document.removeEventListener("keydown", handleEscape);
     };
   }, []);
-
-  function triggerStudentLogin() {
-    setLoginMenuOpen(false);
-    setMobileOpen(false);
-    onOpenLogin("student");
-  }
 
   return (
     <header
@@ -199,29 +189,49 @@ export function Header({ onOpenLogin }: HeaderProps) {
                   Institute Portal Access
                 </p>
                 <div className="mt-1 space-y-1">
-                  <button
-                    type="button"
+                  <a
+                    href={INSTITUTE.studentPortalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     role="menuitem"
-                    onClick={triggerStudentLogin}
-                    className="group flex w-full cursor-pointer items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-surface-subtle"
+                    onClick={() => setLoginMenuOpen(false)}
+                    className="group flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-surface-subtle"
                   >
                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-gold-deep transition-colors group-hover:bg-primary group-hover:text-white">
                       <GraduationCap className="h-4 w-4" />
                     </span>
-                    <span className="flex min-w-0 flex-col">
-                      <span className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-slate-900">
-                          Student Login
-                        </span>
-                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
-                          Under Dev
-                        </span>
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="flex items-center justify-between gap-1 text-sm font-semibold text-slate-900 group-hover:text-primary">
+                        <span>Student Login</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-primary" />
                       </span>
                       <span className="text-xs text-slate-500">
-                        Portal currently under development
+                        Attendance, notes &amp; scorecards
                       </span>
                     </span>
-                  </button>
+                  </a>
+
+                  <a
+                    href={INSTITUTE.staffPortalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    role="menuitem"
+                    onClick={() => setLoginMenuOpen(false)}
+                    className="group flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-surface-subtle"
+                  >
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 transition-colors group-hover:bg-primary group-hover:text-white">
+                      <Briefcase className="h-4 w-4" />
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="flex items-center justify-between gap-1 text-sm font-semibold text-slate-900 group-hover:text-primary">
+                        <span>Staff / Faculty</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-primary" />
+                      </span>
+                      <span className="text-xs text-slate-500">
+                        Teacher dashboard &amp; batches
+                      </span>
+                    </span>
+                  </a>
 
                   <a
                     href={INSTITUTE.adminPortalUrl}
@@ -356,44 +366,57 @@ export function Header({ onOpenLogin }: HeaderProps) {
                   })}
                 </nav>
 
-                {/* Portal Login (Student & Admin) */}
+                {/* Portal Login (Student, Staff & Admin) */}
                 <div className="flex flex-col gap-2.5 border-t border-slate-200 pt-4">
                   <p className="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     Institute Portal Access
                   </p>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={triggerStudentLogin}
-                      className="group flex min-h-[82px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-surface-subtle/80 px-2.5 py-3 text-center transition-all hover:border-primary/40 hover:bg-white hover:shadow-xs"
+                  <div className="grid grid-cols-3 gap-2">
+                    <a
+                      href={INSTITUTE.studentPortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileOpen(false)}
+                      className="group flex min-h-[78px] flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-surface-subtle/80 px-2 py-2.5 text-center transition-all hover:border-primary/40 hover:bg-white hover:shadow-xs"
                     >
                       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100/80 text-gold-deep transition-colors group-hover:bg-primary group-hover:text-white">
                         <GraduationCap className="h-4 w-4" />
                       </span>
-                      <span className="text-xs font-semibold text-slate-900">
-                        Student Login
+                      <span className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold text-slate-900">
+                        <span>Student</span>
+                        <ArrowUpRight className="h-3 w-3 text-slate-400 group-hover:text-primary" />
                       </span>
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9.5px] font-semibold text-amber-900">
-                        Under Dev
+                    </a>
+
+                    <a
+                      href={INSTITUTE.staffPortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileOpen(false)}
+                      className="group flex min-h-[78px] flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-surface-subtle/80 px-2 py-2.5 text-center transition-all hover:border-primary/40 hover:bg-white hover:shadow-xs"
+                    >
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100/70 text-emerald-700 transition-colors group-hover:bg-primary group-hover:text-white">
+                        <Briefcase className="h-4 w-4" />
                       </span>
-                    </button>
+                      <span className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold text-slate-900">
+                        <span>Staff</span>
+                        <ArrowUpRight className="h-3 w-3 text-slate-400 group-hover:text-primary" />
+                      </span>
+                    </a>
 
                     <a
                       href={INSTITUTE.adminPortalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileOpen(false)}
-                      className="group flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-surface-subtle/80 px-2.5 py-3 text-center transition-all hover:border-primary/40 hover:bg-white hover:shadow-xs"
+                      className="group flex min-h-[78px] flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-surface-subtle/80 px-2 py-2.5 text-center transition-all hover:border-primary/40 hover:bg-white hover:shadow-xs"
                     >
                       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-mist text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                         <ShieldCheck className="h-4 w-4" />
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-900">
+                      <span className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold text-slate-900">
                         <span>Admin</span>
                         <ArrowUpRight className="h-3 w-3 text-slate-400 group-hover:text-primary" />
-                      </span>
-                      <span className="text-[10px] font-medium text-slate-500">
-                        Portal Access
                       </span>
                     </a>
                   </div>

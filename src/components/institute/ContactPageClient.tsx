@@ -58,7 +58,7 @@ export function ContactPageClient() {
     window.setTimeout(() => setAddressCopied(false), 2000);
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
 
@@ -88,22 +88,41 @@ export function ContactPageClient() {
     }
 
     setSubmitting(true);
-    window.setTimeout(() => {
-      const code = `CNT-FLK-${String(Math.floor(1000 + Math.random() * 9000))}`;
-      const waText = encodeURIComponent(
-        `Hello Siddhartha Sir, my name is ${trimmedName} (${phone.trim()}). Topic: ${topic}. Message: ${trimmedMessage} [Ref: ${code}]`,
-      );
-      setSubmission({
-        refId: code,
-        name: trimmedName,
-        phone: phone.trim(),
-        email: trimmedEmail,
-        topic,
-        message: trimmedMessage,
-        whatsappHref: `https://wa.me/917384536117?text=${waText}`,
+    let code = `CNT-FLK-${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+    try {
+      const res = await fetch("/api/admission", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          student_name: trimmedName,
+          phone: phone.trim(),
+          email: trimmedEmail || null,
+          interested_course: topic,
+          notes: `Contact Form | ${trimmedMessage}`,
+        }),
       });
-      setSubmitting(false);
-    }, 550);
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.enquiryId) {
+        code = `ENQ-${data.enquiryId}`;
+      }
+    } catch {
+      // Graceful fallback to local reference + WhatsApp confirmation
+    }
+
+    const waText = encodeURIComponent(
+      `Hello Siddhartha Sir, my name is ${trimmedName} (${phone.trim()}). Topic: ${topic}. Message: ${trimmedMessage} [Ref: ${code}]`,
+    );
+    setSubmission({
+      refId: code,
+      name: trimmedName,
+      phone: phone.trim(),
+      email: trimmedEmail,
+      topic,
+      message: trimmedMessage,
+      whatsappHref: `https://wa.me/917384536117?text=${waText}`,
+    });
+    setSubmitting(false);
   }
 
   function handleReset() {

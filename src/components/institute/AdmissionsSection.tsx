@@ -91,7 +91,7 @@ export function AdmissionsSection({
     setSubmittedState(null);
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
 
@@ -110,24 +110,49 @@ export function AdmissionsSection({
     const matchedOption =
       trackOptions.find((o) => o.id === batchId) ?? trackOptions[0];
     const matchedTrack = COURSE_TRACKS.find((t) => t.id === track)!;
+    const selectedBatchLabel = matchedOption?.label ?? "Selected Batch";
+    const schoolValue = currentSchool.trim() || "Not specified";
+    const notesParts = [
+      `Track: ${matchedTrack.label}`,
+      `School: ${schoolValue}`,
+      message.trim() ? `Message: ${message.trim()}` : "",
+    ].filter(Boolean);
 
     setSubmitting(true);
-    window.setTimeout(() => {
-      setSubmitting(false);
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
-      setSubmittedState({
-        key: formResetKey,
-        inquiry: {
-          refCode: `SIE-2728-${randomNum}`,
-          studentName: trimmedName,
-          guardianPhone: guardianPhone.trim(),
-          trackLabel: matchedTrack.label,
-          batchLabel: matchedOption?.label ?? "Selected Batch",
-          currentSchool: currentSchool.trim() || "Not specified",
-          message: message.trim(),
-        },
+    let refCode = `SIE-2728-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    try {
+      const res = await fetch("/api/admission", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          student_name: trimmedName,
+          phone: guardianPhone.trim(),
+          interested_course: selectedBatchLabel,
+          notes: notesParts.join(" | "),
+        }),
       });
-    }, 500);
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.enquiryId) {
+        refCode = `ENQ-${data.enquiryId}`;
+      }
+    } catch {
+      // Graceful fallback to local reference + WhatsApp confirmation
+    }
+
+    setSubmitting(false);
+    setSubmittedState({
+      key: formResetKey,
+      inquiry: {
+        refCode,
+        studentName: trimmedName,
+        guardianPhone: guardianPhone.trim(),
+        trackLabel: matchedTrack.label,
+        batchLabel: selectedBatchLabel,
+        currentSchool: schoolValue,
+        message: message.trim(),
+      },
+    });
   }
 
   function handleResetForm() {

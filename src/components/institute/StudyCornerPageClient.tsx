@@ -70,17 +70,25 @@ export function StudyCornerPageClient() {
   const [replyDraft, setReplyDraft] = useState("");
 
   useEffect(() => {
+    let cancelled = false;
     try {
       const saved = window.localStorage.getItem(DOUBTS_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved) as StudentDoubt[];
         if (Array.isArray(parsed) && parsed.length > 0) {
-          setDoubts(parsed);
+          queueMicrotask(() => {
+            if (!cancelled) {
+              setDoubts(parsed);
+            }
+          });
         }
       }
     } catch {
       // ignore localStorage read errors
     }
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {

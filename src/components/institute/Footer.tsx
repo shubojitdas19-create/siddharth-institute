@@ -11,12 +11,7 @@ import {
 } from "lucide-react";
 import { INSTITUTE } from "@/data/institute";
 import { LEGAL_DOCUMENTS } from "@/data/legal";
-import type { PortalRole } from "./LoginModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-
-interface FooterProps {
-  onOpenLogin: (role: PortalRole) => void;
-}
 
 const EXPLORE_LINKS = [
   { label: "Courses", href: "/#courses" },
@@ -62,7 +57,7 @@ function FacebookIcon({ className }: { className?: string }) {
   );
 }
 
-export function Footer({ onOpenLogin }: FooterProps) {
+export function Footer() {
   const currentYear = 2026;
   const { contact } = INSTITUTE;
 
@@ -193,13 +188,24 @@ export function Footer({ onOpenLogin }: FooterProps) {
             <div>
               <ColumnHeading>Portal Access</ColumnHeading>
               <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenLogin("student")}
-                  className={`cursor-pointer rounded-lg border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-gold hover:text-gold ${focusRing}`}
+                <a
+                  href={INSTITUTE.studentPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-gold hover:text-gold ${focusRing}`}
                 >
-                  Student
-                </button>
+                  <span>Student</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+                <a
+                  href={INSTITUTE.staffPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-gold hover:text-gold ${focusRing}`}
+                >
+                  <span>Staff</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
                 <a
                   href={INSTITUTE.adminPortalUrl}
                   target="_blank"
